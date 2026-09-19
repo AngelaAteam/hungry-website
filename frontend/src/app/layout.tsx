@@ -26,13 +26,13 @@ const body = Schibsted_Grotesk({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://hungry.ateam.berlin"),
-  title: "Hungry Program — Sport und Ernährung zusammen, für Frauen ab 30",
+  title: "Stay Hungry — Sport und Ernährung zusammen gedacht",
   description:
-    "Stay hungry. Never go hungry. Drei Pakete aus Fragebögen, Fahrplan, Trainingsplan und optionaler Blutanalyse. Begleitung über sechs oder zwölf Wochen — von Angela Bauer.",
+    "Stay hungry. Never go hungry. Coaching für Sport und Ernährung von Angela Bauer: Anamnese, Fahrplan und Begleitung über sechs oder zwölf Wochen.",
   openGraph: {
-    title: "Hungry Program — Stay hungry. Never go hungry.",
+    title: "Stay hungry. Never go hungry.",
     description:
-      "Sport und Ernährung zusammen, für Frauen ab 30. Drei Pakete, ein Startpunkt, Begleitung so lange du willst.",
+      "Sport und Ernährung zusammen gedacht. Drei Pakete, ein Startpunkt, Begleitung so lange du willst.",
     locale: "de_DE",
     type: "website",
   },

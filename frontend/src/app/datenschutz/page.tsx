@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 
 export const metadata: Metadata = {
-  title: 'Datenschutzerklärung — Hungry Program',
+  title: 'Datenschutzerklärung — Stay Hungry',
   robots: { index: false },
 }
 
@@ -86,11 +86,10 @@ export default function Datenschutz() {
 
       <Section title="6. Daten im Coaching">
         <p>
-          Wenn du am Hungry Program teilnimmst, verarbeite ich darüber hinaus die Angaben, die du mir
-          in Fragebögen, Gesprächen und gegebenenfalls Laborbefunden gibst. Dafür nutze ich Notion und
-          KI-gestützte Werkzeuge. Ich gebe diese Daten an niemanden weiter. Die vollständige
-          DSGVO-Dokumentation für das Programm befindet sich in der Pilotphase noch in Arbeit; die
-          konkreten Abläufe bespreche ich im Erstgespräch mit dir.
+          Wenn du am Coaching teilnimmst, verarbeite ich darüber hinaus die Angaben, die du mir in den
+          Fragebögen und in unseren Gesprächen gibst. Dafür nutze ich Notion und KI-gestützte Werkzeuge.
+          Ich gebe diese Daten an niemanden weiter. Die konkreten Abläufe bespreche ich im
+          Kennenlerngespräch mit dir.
         </p>
       </Section>
 

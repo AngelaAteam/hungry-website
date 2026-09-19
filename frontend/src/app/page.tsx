@@ -6,46 +6,53 @@ import {
   KONTAKT_MAIL,
   LINKEDIN,
   CTA,
+  marke,
   nav,
   hero,
   signal,
+  pakete,
+  ablauf,
   ueberMich,
   fortschritt,
-  ablauf,
-  pakete,
-  nichtDabei,
+  name as derName,
   kontakt,
   schluss,
   footer,
 } from './content'
 
 /* ============================================================
-   STAY HUNGRY — Hungry Program (hungry.ateam.berlin)
-   Angela Bauer · Sport und Ernaehrung zusammen, fuer Frauen ab 30
+   STAY HUNGRY — „Stay hungry. Never go hungry."
+   stayhungry.ateam.berlin · Angela Bauer
 
    Aufbau folgt den fuenf Regeln aus dem Brand Guide:
    1. Ink traegt, Punch zeigt  -> dunkle Flaechen, EIN pinker Block
    2. Berry, sobald Pink Text ist
    3. Fraunces sagt, Schibsted erklaert
-   4. Max. drei Farben pro Grafik
+   4. Max. drei Akzentfarben pro Grafik
    5. Echte Bilder — bis dahin beschriftete Platzhalter
+
+   Reihenfolge: Hero -> Signal -> PAKETE -> Ablauf -> Ueber mich
+                -> Fortschritt -> Der Name -> Kontakt
 
    Texte: ./content.ts    Farben: ./globals.css
    ============================================================ */
 
-/* --- Wortmarke ------------------------------------------------ */
+/* --- Wortmarke: Name + Tagline gehoeren zusammen -------------- */
 function Wortmarke({ hell = false }: { hell?: boolean }) {
   return (
     <a href="#top" className="group inline-flex flex-col leading-none">
       <span
-        className={`font-headline text-[1.35rem] font-800 tracking-tight ${
-          hell ? 'text-paper' : 'text-ink'
-        }`}
+        className={`font-headline text-[1.35rem] tracking-tight ${hell ? 'text-paper' : 'text-ink'}`}
         style={{ fontWeight: 800 }}
       >
-        STAY HUNGRY
+        {marke.name}
       </span>
-      <span className="label mt-1 text-punch">Hungry Program</span>
+      <span
+        className="mt-1 font-headline text-[0.82rem] italic text-punch"
+        style={{ fontWeight: 400 }}
+      >
+        {marke.tagline}
+      </span>
     </a>
   )
 }
@@ -71,11 +78,7 @@ function FotoPlatzhalter({
     >
       <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 p-8 text-center">
         <span className="label text-punch">Foto folgt</span>
-        <p
-          className={`max-w-[26ch] text-sm leading-relaxed ${
-            hell ? 'text-muted-ink' : 'text-muted'
-          }`}
-        >
+        <p className={`max-w-[26ch] text-sm leading-relaxed ${hell ? 'text-muted-ink' : 'text-muted'}`}>
           {motiv}
         </p>
       </div>
@@ -88,17 +91,15 @@ function FotoPlatzhalter({
    Die Adresse steht nirgends sichtbar auf der Seite — so finden
    Spam-Roboter sie deutlich schwerer. */
 function Kontaktformular() {
-  const [name, setName] = useState('')
+  const [vorname, setVorname] = useState('')
   const [from, setFrom] = useState('')
   const [paket, setPaket] = useState(kontakt.paketOptionen[0])
   const [msg, setMsg] = useState('')
 
   function submit(e: React.FormEvent) {
     e.preventDefault()
-    const subject = encodeURIComponent(`Hungry Program — Anfrage: ${paket}`)
-    const body = encodeURIComponent(
-      `${msg}\n\nInteresse an: ${paket}\n\n— ${name}\n${from}`,
-    )
+    const subject = encodeURIComponent(`Stay Hungry — Anfrage: ${paket}`)
+    const body = encodeURIComponent(`${msg}\n\nInteresse an: ${paket}\n\n— ${vorname}\n${from}`)
     window.location.href = `mailto:${KONTAKT_MAIL}?subject=${subject}&body=${body}`
   }
 
@@ -110,8 +111,8 @@ function Kontaktformular() {
       <input
         className={feld}
         placeholder={kontakt.name}
-        value={name}
-        onChange={(e) => setName(e.target.value)}
+        value={vorname}
+        onChange={(e) => setVorname(e.target.value)}
         required
       />
       <input
@@ -124,11 +125,7 @@ function Kontaktformular() {
       />
       <label className="grid gap-2">
         <span className="label text-muted">{kontakt.paket}</span>
-        <select
-          className={feld}
-          value={paket}
-          onChange={(e) => setPaket(e.target.value)}
-        >
+        <select className={feld} value={paket} onChange={(e) => setPaket(e.target.value)}>
           {kontakt.paketOptionen.map((p) => (
             <option key={p}>{p}</option>
           ))}
@@ -222,12 +219,13 @@ export default function Home() {
           <div className="mx-auto grid max-w-6xl items-center gap-14 px-6 py-20 md:grid-cols-[1.15fr_0.85fr] md:py-28">
             <div>
               <Eyebrow hell>{hero.eyebrow}</Eyebrow>
-              <h1 className="mt-5 font-headline text-[2.75rem] leading-[1.05] sm:text-6xl lg:text-7xl" style={{ fontWeight: 700 }}>
+              <h1
+                className="mt-5 font-headline text-[2.75rem] leading-[1.05] sm:text-6xl lg:text-7xl"
+                style={{ fontWeight: 700 }}
+              >
                 {hero.headline}
               </h1>
-              <p className="measure mt-7 text-lg leading-relaxed text-muted-ink">
-                {hero.subline}
-              </p>
+              <p className="measure mt-7 text-lg leading-relaxed text-muted-ink">{hero.subline}</p>
               <div className="mt-10 flex flex-wrap items-center gap-6">
                 <a
                   href="#kontakt"
@@ -248,122 +246,17 @@ export default function Home() {
         </section>
 
         {/* ========== SIGNALFLAECHE — der EINE Punch-Block ========== */}
-        <section id="programm" className="bg-punch text-ink">
+        <section className="bg-punch text-ink">
           <div className="mx-auto max-w-4xl px-6 py-16 md:py-20">
             <h2 className="font-headline text-3xl leading-tight md:text-[2.6rem]" style={{ fontWeight: 700 }}>
               {signal.heading}
             </h2>
-            <p className="measure mt-6 text-[1.05rem] leading-relaxed text-ink/85">
-              {signal.text}
-            </p>
+            <p className="measure mt-6 text-[1.05rem] leading-relaxed text-ink/85">{signal.text}</p>
           </div>
-        </section>
-
-        {/* ===================== UEBER MICH (Paper) ===================== */}
-        <section id="ueber-mich" className="mx-auto max-w-6xl px-6 py-20 md:py-28">
-          <div className="grid gap-14 md:grid-cols-[0.8fr_1.2fr]">
-            <div className="md:sticky md:top-28 md:self-start">
-              <FotoPlatzhalter motiv={ueberMich.foto} />
-            </div>
-            <div>
-              <Eyebrow>{ueberMich.eyebrow}</Eyebrow>
-              <h2 className="mt-4 font-headline text-4xl md:text-5xl" style={{ fontWeight: 700 }}>
-                {ueberMich.heading}
-              </h2>
-              <div className="measure mt-6 space-y-5 text-muted">
-                {ueberMich.absaetze.map((p, i) => (
-                  <p key={i} className="leading-relaxed">
-                    {p}
-                  </p>
-                ))}
-              </div>
-
-              <div className="measure mt-10 space-y-4">
-                <div className="rounded-2xl border-l-4 border-berry bg-brand-soft p-5">
-                  <p className="text-sm leading-relaxed text-ink">{ueberMich.grenze}</p>
-                </div>
-                <div className="rounded-2xl border border-ink/10 p-5">
-                  <p className="text-sm leading-relaxed text-muted">{ueberMich.daten}</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* ============ FORTSCHRITT (Ink + drei Akzente) ============ */}
-        <section className="bg-ink text-paper">
-          <div className="mx-auto max-w-6xl px-6 py-20 md:py-24">
-            <Eyebrow hell>{fortschritt.eyebrow}</Eyebrow>
-            <h2 className="mt-4 max-w-2xl font-headline text-4xl md:text-5xl" style={{ fontWeight: 700 }}>
-              {fortschritt.heading}
-            </h2>
-            <div className="measure mt-7 space-y-5 text-muted-ink">
-              {fortschritt.absaetze.map((p, i) => (
-                <p key={i} className="leading-relaxed">
-                  {p}
-                </p>
-              ))}
-            </div>
-            <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-              {fortschritt.groessen.map((g) => (
-                <div
-                  key={g.label}
-                  className="rounded-2xl border border-paper/15 p-5"
-                >
-                  <span className={`block h-1.5 w-10 rounded-full ${AKZENT[g.farbe]}`} />
-                  <p className="mt-4 text-base font-semibold text-paper">{g.label}</p>
-                </div>
-              ))}
-            </div>
-            <p className="measure mt-8 text-sm leading-relaxed text-muted-ink">
-              {fortschritt.schluss}
-            </p>
-          </div>
-        </section>
-
-        {/* ===================== ABLAUF (Paper) ===================== */}
-        <section id="ablauf" className="mx-auto max-w-6xl px-6 py-20 md:py-28">
-          <Eyebrow>{ablauf.eyebrow}</Eyebrow>
-          <h2 className="mt-4 max-w-2xl font-headline text-4xl md:text-5xl" style={{ fontWeight: 700 }}>
-            {ablauf.heading}
-          </h2>
-          <p className="measure mt-5 leading-relaxed text-muted">{ablauf.intro}</p>
-
-          <ol className="mt-12 grid gap-4 md:grid-cols-2">
-            {ablauf.schritte.map((s, i) => (
-              <li
-                key={s.titel}
-                className="flex gap-5 rounded-[1.5rem] border border-ink/10 bg-white/60 p-6"
-              >
-                <span
-                  className="tabular shrink-0 font-headline text-4xl leading-none text-punch"
-                  style={{ fontWeight: 800 }}
-                  aria-hidden
-                >
-                  {i + 1}
-                </span>
-                <div className="min-w-0">
-                  <h3 className="text-lg font-semibold text-ink">{s.titel}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-muted">{s.was}</p>
-                  <div className="mt-4 flex flex-wrap gap-2 text-[0.7rem]">
-                    <span className="rounded-full bg-ink/5 px-3 py-1 text-muted">
-                      {s.format}
-                    </span>
-                    <span className="rounded-full bg-ink/5 px-3 py-1 text-muted">
-                      {s.wer}
-                    </span>
-                    <span className="rounded-full bg-brand-soft px-3 py-1 font-semibold text-berry">
-                      {s.paket}
-                    </span>
-                  </div>
-                </div>
-              </li>
-            ))}
-          </ol>
         </section>
 
         {/* ===================== PAKETE (Paper) ===================== */}
-        <section id="pakete" className="border-y border-ink/10 bg-white/50">
+        <section id="pakete" className="border-b border-ink/10 bg-white/50">
           <div className="mx-auto max-w-6xl px-6 py-20 md:py-28">
             <Eyebrow>{pakete.eyebrow}</Eyebrow>
             <h2 className="mt-4 max-w-2xl font-headline text-4xl md:text-5xl" style={{ fontWeight: 700 }}>
@@ -386,16 +279,12 @@ export default function Home() {
                       className="tabular text-4xl font-bold text-ink"
                       style={{ fontFamily: 'var(--font-body)' }}
                     >
-                      {k.preis}
+                      {k.dauer}
                     </div>
-                    <p className="mt-1 text-xs text-muted">Begleitung · {k.labor}</p>
+                    <p className="mt-1 text-xs text-muted">Preis {k.preis}</p>
                   </div>
 
-                  <p className="mt-5 text-sm font-semibold leading-relaxed text-berry">
-                    {k.hinweis}
-                  </p>
-
-                  <ul className="mt-5 flex-1 space-y-3">
+                  <ul className="mt-6 flex-1 space-y-3">
                     {k.punkte.map((p, i) => (
                       <li key={i} className="flex gap-3">
                         <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-punch" />
@@ -419,67 +308,116 @@ export default function Home() {
             </div>
 
             <p className="mt-10 text-sm font-semibold text-ink">{pakete.optional}</p>
-
-            {/* Vergleichstabelle */}
-            <div className="mt-10 overflow-x-auto rounded-[1.5rem] border border-ink/10 bg-paper">
-              <table className="w-full min-w-[640px] border-collapse text-left text-sm">
-                <thead>
-                  <tr className="border-b border-ink/10">
-                    <th className="p-4" />
-                    {pakete.vergleich.spalten.map((s) => (
-                      <th key={s} className="p-4 align-bottom font-semibold text-ink">
-                        {s}
-                      </th>
-                    ))}
-                  </tr>
-                </thead>
-                <tbody>
-                  {pakete.vergleich.zeilen.map((z) => (
-                    <tr key={z.was} className="border-b border-ink/5 last:border-0">
-                      <th
-                        scope="row"
-                        className={`p-4 text-left font-normal ${
-                          z.stark ? 'font-semibold text-ink' : 'text-muted'
-                        }`}
-                      >
-                        {z.was}
-                      </th>
-                      {z.werte.map((w, i) => (
-                        <td
-                          key={i}
-                          className={`tabular p-4 ${
-                            z.stark ? 'font-bold text-ink' : 'text-muted'
-                          }`}
-                        >
-                          {w}
-                        </td>
-                      ))}
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-
-            <p className="measure mt-6 text-xs leading-relaxed text-muted">
-              {pakete.laborHinweis}
-            </p>
+            <p className="measure mt-3 text-sm leading-relaxed text-muted">{pakete.preisHinweis}</p>
           </div>
         </section>
 
-        {/* =============== WAS NICHT DAZUGEHOERT (Ink) =============== */}
+        {/* ===================== ABLAUF (Paper) ===================== */}
+        <section id="ablauf" className="mx-auto max-w-6xl px-6 py-20 md:py-28">
+          <Eyebrow>{ablauf.eyebrow}</Eyebrow>
+          <h2 className="mt-4 max-w-2xl font-headline text-4xl md:text-5xl" style={{ fontWeight: 700 }}>
+            {ablauf.heading}
+          </h2>
+          <p className="measure mt-5 leading-relaxed text-muted">{ablauf.intro}</p>
+
+          <ol className="mt-12 grid gap-4 md:grid-cols-2">
+            {ablauf.schritte.map((s, i) => (
+              <li
+                key={s.titel}
+                className="flex gap-5 rounded-[1.5rem] border border-ink/10 bg-white/60 p-7"
+              >
+                <span
+                  className="tabular shrink-0 font-headline text-4xl leading-none text-punch"
+                  style={{ fontWeight: 800 }}
+                  aria-hidden
+                >
+                  {i + 1}
+                </span>
+                <div className="min-w-0">
+                  <h3 className="text-lg font-semibold text-ink">{s.titel}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-muted">{s.was}</p>
+                  <span className="mt-4 inline-block rounded-full bg-brand-soft px-3 py-1 text-[0.7rem] font-semibold text-berry">
+                    {s.format}
+                  </span>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </section>
+
+        {/* ===================== UEBER MICH (Paper) ===================== */}
+        <section id="ueber-mich" className="border-t border-ink/10 bg-white/50">
+          <div className="mx-auto max-w-6xl px-6 py-20 md:py-28">
+            <div className="grid gap-14 md:grid-cols-[0.8fr_1.2fr]">
+              <div className="md:sticky md:top-28 md:self-start">
+                <FotoPlatzhalter motiv={ueberMich.foto} />
+              </div>
+              <div>
+                <Eyebrow>{ueberMich.eyebrow}</Eyebrow>
+                <h2 className="mt-4 font-headline text-4xl md:text-5xl" style={{ fontWeight: 700 }}>
+                  {ueberMich.heading}
+                </h2>
+                <div className="measure mt-6 space-y-5 text-muted">
+                  {ueberMich.absaetze.map((p, i) => (
+                    <p key={i} className="leading-relaxed">
+                      {p}
+                    </p>
+                  ))}
+                </div>
+                <div className="measure mt-10 rounded-2xl border border-ink/10 p-5">
+                  <p className="text-sm leading-relaxed text-muted">{ueberMich.daten}</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* ============ FORTSCHRITT (Ink + drei Akzente) ============ */}
         <section className="bg-ink text-paper">
-          <div className="mx-auto max-w-4xl px-6 py-16 md:py-20">
-            <h2 className="font-headline text-3xl md:text-4xl" style={{ fontWeight: 700 }}>
-              {nichtDabei.heading}
+          <div className="mx-auto max-w-6xl px-6 py-20 md:py-24">
+            <Eyebrow hell>{fortschritt.eyebrow}</Eyebrow>
+            <h2 className="mt-4 max-w-2xl font-headline text-4xl md:text-5xl" style={{ fontWeight: 700 }}>
+              {fortschritt.heading}
             </h2>
-            <ul className="mt-7 space-y-4">
-              {nichtDabei.punkte.map((p, i) => (
-                <li key={i} className="flex gap-4">
-                  <span className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-punch" />
-                  <span className="leading-relaxed text-muted-ink">{p}</span>
-                </li>
+            <div className="measure mt-7 space-y-5 text-muted-ink">
+              {fortschritt.absaetze.map((p, i) => (
+                <p key={i} className="leading-relaxed">
+                  {p}
+                </p>
               ))}
-            </ul>
+            </div>
+            <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              {fortschritt.groessen.map((g) => (
+                <div key={g.label} className="rounded-2xl border border-paper/15 p-5">
+                  <span className={`block h-1.5 w-10 rounded-full ${AKZENT[g.farbe]}`} />
+                  <p className="mt-4 text-base font-semibold text-paper">{g.label}</p>
+                </div>
+              ))}
+            </div>
+            <p className="measure mt-8 text-sm leading-relaxed text-muted-ink">{fortschritt.schluss}</p>
+          </div>
+        </section>
+
+        {/* ===================== DER NAME (Paper) ===================== */}
+        <section id="name" className="mx-auto max-w-6xl px-6 py-20 md:py-28">
+          <Eyebrow>{derName.eyebrow}</Eyebrow>
+          <h2 className="mt-4 max-w-3xl font-headline text-4xl leading-tight md:text-5xl" style={{ fontWeight: 700 }}>
+            {derName.heading}
+          </h2>
+          <p className="measure mt-5 text-lg leading-relaxed text-muted">{derName.intro}</p>
+
+          <div className="mt-12 grid gap-6 md:grid-cols-2">
+            {derName.haelften.map((h) => (
+              <div key={h.titel} className="rounded-[1.75rem] border border-ink/10 bg-white/60 p-8">
+                <h3
+                  className="font-headline text-3xl italic text-berry"
+                  style={{ fontWeight: 400, fontFamily: 'var(--font-headline)' }}
+                >
+                  {h.titel}
+                </h3>
+                <p className="mt-5 leading-relaxed text-muted">{h.text}</p>
+              </div>
+            ))}
           </div>
         </section>
 
@@ -488,7 +426,10 @@ export default function Home() {
           <div className="mx-auto grid max-w-6xl gap-12 px-6 py-20 md:grid-cols-2 md:py-28">
             <div>
               <Eyebrow>{kontakt.eyebrow}</Eyebrow>
-              <h2 className="mt-4 font-headline text-4xl leading-tight md:text-5xl" style={{ fontWeight: 700 }}>
+              <h2
+                className="mt-4 font-headline text-4xl leading-tight md:text-5xl"
+                style={{ fontWeight: 700 }}
+              >
                 {kontakt.heading}
               </h2>
               <p className="measure mt-5 text-lg leading-relaxed text-muted">{kontakt.text}</p>
@@ -498,9 +439,7 @@ export default function Home() {
               >
                 {schluss.zitat}
               </blockquote>
-              <p className="measure mt-4 pl-6 text-sm leading-relaxed text-muted">
-                {schluss.text}
-              </p>
+              <p className="measure mt-4 pl-6 text-sm leading-relaxed text-muted">{schluss.text}</p>
             </div>
             <div className="rounded-[1.75rem] border border-ink/10 bg-paper p-6 sm:p-8">
               <Kontaktformular />
@@ -535,11 +474,6 @@ export default function Home() {
             </div>
             <span className="text-xs">© 2026 Angela Bauer</span>
           </div>
-        </div>
-        <div className="border-t border-paper/10">
-          <p className="measure mx-auto max-w-6xl px-6 py-6 text-xs leading-relaxed text-muted-ink">
-            {footer.disclaimer}
-          </p>
         </div>
       </footer>
 
