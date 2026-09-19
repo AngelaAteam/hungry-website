@@ -1,4 +1,4 @@
-# hungry.ateam.berlin — STAY HUNGRY / Hungry Program
+# stayhungry.ateam.berlin — STAY HUNGRY / Hungry Program
 
 Angebots-Website für Angela Bauers Fitness- und Ernährungscoaching.
 Sprache: Deutsch. Quelle der Inhalte: Notion „🔋 Hungry Program — die drei Pakete".
@@ -26,9 +26,14 @@ Zum Austauschen: `<FotoPlatzhalter motiv="..." />` ersetzen durch
 
 ## Deployment
 Server 64.226.91.175, `/var/www/hungry-website`, Port **3006**, PM2-App `hungry-website`,
-Nginx `hungry.ateam.berlin`.
+Nginx `stayhungry.ateam.berlin`.
 
 ```bash
 ssh claude@64.226.91.175
 cd /var/www/hungry-website && git pull && cd frontend && npm install && npm run build && pm2 restart hungry-website
 ```
+
+## ⚠️ Nicht verwechseln: hungry.ateam.berlin
+Diese Adresse gehört NICHT zu dieser Website. Dort läuft `hungry-api` (Docker, Port 3600),
+das Backend der Endo-App aus dem Repo `ateam-berlin/hungry` — Alex' Projekt.
+Diese Website läuft auf **stayhungry**.ateam.berlin, Port 3006. Nginx-Configs sind getrennt.
