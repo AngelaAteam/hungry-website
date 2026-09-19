@@ -1,5 +1,6 @@
 'use client'
 
+import Image from 'next/image'
 import { useState } from 'react'
 import CookieConsent from './CookieConsent'
 import {
@@ -350,7 +351,15 @@ export default function Home() {
           <div className="mx-auto max-w-6xl px-6 py-20 md:py-28">
             <div className="grid gap-14 md:grid-cols-[0.8fr_1.2fr]">
               <div className="md:sticky md:top-28 md:self-start">
-                <FotoPlatzhalter motiv={ueberMich.foto} />
+                <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[1.75rem]">
+                  <Image
+                    src="/angela-spiegel.jpg"
+                    alt="Angela im Umkleideraum vor dem Spiegel, Schriftzug „Lift Sweat Smile Repeat“ an der Wand"
+                    fill
+                    sizes="(max-width: 768px) 100vw, 400px"
+                    className="object-cover object-center"
+                  />
+                </div>
               </div>
               <div>
                 <Eyebrow>{ueberMich.eyebrow}</Eyebrow>
@@ -363,9 +372,6 @@ export default function Home() {
                       {p}
                     </p>
                   ))}
-                </div>
-                <div className="measure mt-10 rounded-2xl border border-ink/10 p-5">
-                  <p className="text-sm leading-relaxed text-muted">{ueberMich.daten}</p>
                 </div>
               </div>
             </div>
