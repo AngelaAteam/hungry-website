@@ -6,6 +6,7 @@ import CookieConsent from './CookieConsent'
 import {
   KONTAKT_MAIL,
   LINKEDIN,
+  BUCHUNG,
   CTA,
   marke,
   nav,
@@ -439,6 +440,17 @@ export default function Home() {
                 {kontakt.heading}
               </h2>
               <p className="measure mt-5 text-lg leading-relaxed text-muted">{kontakt.text}</p>
+
+              <a
+                href={BUCHUNG}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-7 inline-flex items-center gap-2 rounded-full border-2 border-ink px-7 py-3.5 text-sm font-semibold text-ink transition hover:bg-ink hover:text-paper"
+              >
+                {kontakt.buchen} <span aria-hidden>→</span>
+              </a>
+              <p className="measure mt-3 text-sm leading-relaxed text-muted">{kontakt.buchenHinweis}</p>
+
               <blockquote
                 className="mt-12 border-l-2 border-punch pl-6 font-headline text-[1.75rem] italic leading-snug text-ink"
                 style={{ fontWeight: 400 }}

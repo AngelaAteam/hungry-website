@@ -15,6 +15,8 @@
 
 export const KONTAKT_MAIL = 'hungry@ateam.berlin'
 export const LINKEDIN = 'https://www.linkedin.com/in/anbauer/'
+/* Calendly — hier aenderst du den Buchungslink */
+export const BUCHUNG = 'https://calendly.com/angela_bauer/30min'
 export const CTA = 'Schreib mir'
 
 /* Wortmarke — Name + Tagline gehoeren zusammen */
@@ -129,7 +131,7 @@ export const ueberMich = {
     'Sport begleitet mich, seit ich zwölf bin. Als Räuber und Gendarm mit den anderen Kindern vorbei war, habe ich etwas gesucht, das ich draußen machen kann und das nicht doof aussieht — und es sollte im Wald sein. Mein Vater ging zum Radeln, Joggen und Wandern dorthin, also bin ich mitgegangen. Die Liebe hat seitdem geschwankt und ist trotzdem ein fester Anker in meinem Leben geblieben.',
     'Ab 16 kamen Kopfschmerzen, Bauchschmerzen und Depressionen dazu. Das war anstrengend. Ich habe mich in Ernährung und Schlaf eingearbeitet und eine Yoga-Ausbildung gemacht. Jeder Ansatz hat zeitweise geholfen, keiner davon dauerhaft allein. Später kamen Fehlgeburten dazu, bis ich mit 39 die Diagnose Endometriose bekam. Damit war einiges klar — und meine Ansätze waren trotzdem gut, sie haben zur Besserung beigetragen.',
     'Die Neugier auf meinen Körper und seine Funktionsweise trägt mich bis heute zu neuen Themen. Ich wünsche jedem Menschen, dass er ein Verständnis für seinen Körper entwickelt und die Lust daran nicht verliert. Dieses Coaching ist der Rahmen dafür: immer wieder in etwas Neues eintauchen.',
-    'Zuletzt habe ich als Co-Gründerin Daylista gegründet, ein Unternehmen für Frauengesundheit. Ich trainiere verschiedene Sportarten und wechsele immer mal wieder, koche viel selbst und bin vor allem hungrig meine Körper zu verstehen, zu fuelen und Wissen Rund um Gesundheit zu erlangen.',
+    'Zuletzt habe ich als Co-Gründerin Daylista gegründet, ein Unternehmen für Frauengesundheit. Ich trainiere verschiedene Sportarten und wechsele immer mal wieder, koche viel selbst und bin vor allem hungrig darauf, meinen Körper zu verstehen, ihn gut zu versorgen und Wissen rund um Gesundheit zu sammeln.',
   ]
 }
 
@@ -180,6 +182,8 @@ export const kontakt = {
   senden: CTA,
   hinweis:
     'Der Button öffnet dein E-Mail-Programm mit der fertigen Nachricht. Du siehst sie vorher und schickst sie selbst ab.',
+  buchen: 'Termin buchen',
+  buchenHinweis: 'Direkt einen freien Slot im Kalender aussuchen — oder schreib mir über das Formular.',
 }
 
 export const schluss = {
