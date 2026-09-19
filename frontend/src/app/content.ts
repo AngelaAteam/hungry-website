@@ -40,7 +40,7 @@ export const hero = {
   subline:
     'Sport und Ernährung zusammen gedacht. Ein Startpunkt, ein Plan und die Begleitung zum dranbleiben.',
   secondary: 'Wie läuft das Programm',
-  foto: 'Angela mitten in der Bewegung — Hantel wird abgelegt, Tageslicht, Ausschnitt Hände und Schulter',
+  fotoCredit: 'Foto: Sportograf',
 }
 
 export const signal = {

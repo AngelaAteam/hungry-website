@@ -236,14 +236,26 @@ export default function Home() {
                   {CTA}
                 </a>
                 <a
-                  href="#pakete"
+                  href="#ablauf"
                   className="text-sm font-medium text-paper/70 underline underline-offset-4 transition hover:text-paper"
                 >
                   {hero.secondary}
                 </a>
               </div>
             </div>
-            <FotoPlatzhalter motiv={hero.foto} hell />
+            <figure className="m-0">
+              <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[1.75rem]">
+                <Image
+                  src="/angela-race.jpg"
+                  alt="Angela nach dem Zieleinlauf beim Pace Race, lachend mit Daumen hoch"
+                  fill
+                  priority
+                  sizes="(max-width: 768px) 100vw, 450px"
+                  className="object-cover object-center"
+                />
+              </div>
+              <figcaption className="mt-3 text-xs text-muted-ink">{hero.fotoCredit}</figcaption>
+            </figure>
           </div>
         </section>
 
