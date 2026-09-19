@@ -1,0 +1,14 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "hungry-dev",
+      "runtimeExecutable": "bash",
+      "runtimeArgs": [
+        "-c",
+        "npm run dev -- --port 3012"
+      ],
+      "port": 3012
+    }
+  ]
+}

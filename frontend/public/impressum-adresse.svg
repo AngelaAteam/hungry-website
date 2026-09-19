@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 200" role="img"
+     aria-label="Angela Bauer, Sredzkistrasse 59, 10405 Berlin. E-Mail: hungry at ateam.berlin">
+  <rect width="520" height="200" rx="20" fill="#FAF7F5" stroke="#14121A" stroke-opacity="0.12"/>
+  <rect x="32" y="34" width="44" height="4" rx="2" fill="#E8558F"/>
+  <g fill="#14121A" font-family="Helvetica Neue, Helvetica, Arial, sans-serif">
+    <text x="32" y="80" font-size="22" font-weight="700">Angela Bauer</text>
+    <text x="32" y="112" font-size="19">Sredzkistraße 59</text>
+    <text x="32" y="140" font-size="19">10405 Berlin</text>
+  </g>
+  <text x="32" y="172" font-size="17" fill="#C9326B"
+        font-family="Helvetica Neue, Helvetica, Arial, sans-serif">hungry@ateam.berlin</text>
+</svg>

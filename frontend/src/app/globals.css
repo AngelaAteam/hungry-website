@@ -1,0 +1,114 @@
+@import "tailwindcss";
+
+/* ============================================================
+   BRAND IDENTITY — zentrale Schaltzentrale
+   STAY HUNGRY · Hungry Program (Angela Bauer)
+
+   Palette 1:1 aus dem Brand Guide 2026 (Notion).
+   Herkunft: Marmor-Print — Pink, Flieder, Hellblau, Mint, Gelb.
+   Regel: Ink traegt die Flaeche, Punch ist die einzige laute
+   Farbe, Sky/Mint/Butter sind nur kleine Akzente.
+
+   >>> HIER AENDERST DU FARBEN — EINE ZEILE WIRKT UEBERALL <<<
+   ============================================================ */
+:root {
+  /* --- Die Palette (Brand Guide 01) --- */
+  --ink: #14121a;     /* Grundflaeche — traegt ~70 % jeder Flaeche */
+  --paper: #faf7f5;   /* Leseflaeche — alles ueber drei Zeilen */
+  --punch: #e8558f;   /* Signal — Buttons, Flaechen. NIE Text < 24px auf Weiss */
+  --berry: #c9326b;   /* Pink fuer Text — 5,1:1 Kontrast gegen Weiss */
+  --sky: #8fb8d8;     /* Akzent Kategorie 1 — nie flaechig */
+  --mint: #9fd9c8;    /* Akzent Kategorie 2 — Bestaetigungen */
+  --butter: #f2d96b;  /* Akzent Kategorie 3 — Hinweise, max. 1 pro Ansicht */
+
+  /* --- Rollen (darauf greift die Seite zu) --- */
+  --background: var(--paper);
+  --foreground: var(--ink);
+  --muted: #6a6570;          /* ruhiges Grau fuer Sekundaertext auf Paper */
+  --muted-on-ink: #a9a4b0;   /* dasselbe, aber lesbar auf dunklem Grund */
+
+  --brand: var(--punch);          /* Flaechen & Buttons */
+  --brand-text: var(--berry);     /* Pink, sobald es Text auf Hell ist */
+  --brand-contrast: var(--paper); /* Text auf Punch/Ink */
+  --brand-soft: #f7e9ef;          /* sehr helles Pink fuer ruhige Baender */
+  --callout: var(--punch);
+}
+
+@theme inline {
+  --color-ink: var(--ink);
+  --color-paper: var(--paper);
+  --color-punch: var(--punch);
+  --color-berry: var(--berry);
+  --color-sky: var(--sky);
+  --color-mint: var(--mint);
+  --color-butter: var(--butter);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-muted-ink: var(--muted-on-ink);
+  --color-brand: var(--brand);
+  --color-brand-text: var(--brand-text);
+  --color-brand-soft: var(--brand-soft);
+  --color-brand-contrast: var(--brand-contrast);
+  --color-callout: var(--callout);
+
+  --font-headline: var(--font-headline);
+  --font-body: var(--font-body);
+}
+
+/* ============================================================
+   SCHRIFTEN (Brand Guide 02)
+   Goldene Regel: „Fraunces sagt. Schibsted erklaert."
+   Fraunces  = Headlines, Zitate, grosse Aussagen.
+   Schibsted = Fliesstext, Buttons, Labels, Tabellen, Zahlen.
+   ============================================================ */
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-body), "Helvetica Neue", Arial, sans-serif;
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+h1,
+h2,
+.font-headline {
+  font-family: var(--font-headline), Georgia, serif;
+  letter-spacing: -0.015em;
+}
+
+/* Zwischenueberschriften bleiben Schibsted — sie erklaeren, sie sagen nicht. */
+h3,
+h4 {
+  font-family: var(--font-body), "Helvetica Neue", Arial, sans-serif;
+  font-weight: 600;
+}
+
+/* Label: Versalien, Laufweite +0,12 em (Brand Guide Hierarchie) */
+.label {
+  font-family: var(--font-body), sans-serif;
+  font-weight: 700;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+/* Zahlen mit Tabellenziffern, damit Spalten fluchten */
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Fliesstext nie breiter als ~65 Zeichen */
+.measure {
+  max-width: 65ch;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+:focus-visible {
+  outline: 2px solid var(--punch);
+  outline-offset: 3px;
+}
