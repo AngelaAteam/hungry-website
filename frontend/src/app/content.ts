@@ -52,15 +52,16 @@ export const signal = {
 export const pakete = {
   eyebrow: 'Die drei Pakete',
   heading: 'Ein Startpunkt - die Dauer wählst du',
-  optional: 'Optional zu jedem Paket: Sport Coaching per Video oder in Person.',
+  optional: 'Optional zu jedem Paket: Sport Coaching per Video oder in Person, 72 €.',
+  mwstHinweis: 'Alle Preise sind Endpreise inklusive 19 % Mehrwertsteuer.',
   preisHinweis:
-    'Die Preise schicke ich dir nach dem Kennenlerngespräch — zusammen mit der Übersicht, was in deinem Paket steckt.',
+    'Was genau in deinem Paket steckt, besprechen wir im Kennenlerngespräch.',
   karten: [
     {
       name: 'Get it started',
       untertitel: 'Der klare Start',
       dauer: '6 Wochen',
-      preis: 'auf Anfrage',
+      preis: '250 €',
       punkte: [
         'Anamnese: zwei Fragebögen zu Energie, Alltag, Sport und Training',
         'Dein Fahrplan: Ernährung und Training, auf dein Level und deine Woche gebaut',
@@ -72,7 +73,7 @@ export const pakete = {
       name: 'Be good to yourself',
       untertitel: 'Mehr Tiefe bei der Ernährung',
       dauer: '6 Wochen',
-      preis: 'auf Anfrage',
+      preis: '500 €',
       punkte: [
         'Alles aus Get it started',
         'Tiefere Analyse deiner Ernährung',
@@ -84,7 +85,7 @@ export const pakete = {
       name: 'Push your boundaries',
       untertitel: 'Tief eintauchen',
       dauer: '12 Wochen',
-      preis: 'auf Anfrage',
+      preis: '715 €',
       punkte: [
         'Alles aus Be good to yourself',
         '12 Wochen für eine tiefe Verankerung',

@@ -289,13 +289,15 @@ export default function Home() {
                   <p className="mt-1.5 text-sm text-muted">{k.untertitel}</p>
 
                   <div className="mt-6 border-y border-ink/10 py-5">
+                    {/* Brand Guide: Zahlen in Schibsted 700 mit Tabellenziffern,
+                        damit die drei Preise nebeneinander fluchten. */}
                     <div
-                      className="tabular text-4xl font-bold text-ink"
+                      className="tabular text-5xl font-bold leading-none text-ink"
                       style={{ fontFamily: 'var(--font-body)' }}
                     >
-                      {k.dauer}
+                      {k.preis}
                     </div>
-                    <p className="mt-1 text-xs text-muted">Preis {k.preis}</p>
+                    <p className="mt-2.5 text-sm text-muted">Begleitung über {k.dauer}</p>
                   </div>
 
                   <ul className="mt-6 flex-1 space-y-3">
@@ -323,6 +325,7 @@ export default function Home() {
 
             <p className="mt-10 text-sm font-semibold text-ink">{pakete.optional}</p>
             <p className="measure mt-3 text-sm leading-relaxed text-muted">{pakete.preisHinweis}</p>
+            <p className="measure mt-2 text-xs leading-relaxed text-muted">{pakete.mwstHinweis}</p>
           </div>
         </section>
 
