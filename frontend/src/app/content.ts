@@ -52,7 +52,7 @@ export const signal = {
 export const pakete = {
   eyebrow: 'Die drei Pakete',
   heading: 'Ein Startpunkt - die Dauer wählst du',
-  optional: 'Optional zu jedem Paket: Sport Coaching per Video oder in Person, 72 €.',
+  optional: 'Optional zu jedem Paket: Sport Coaching per Video oder in Person, 70 €.',
   mwstHinweis: 'Alle Preise sind Endpreise inklusive 19 % Mehrwertsteuer.',
   preisHinweis:
     'Was genau in deinem Paket steckt, besprechen wir im Kennenlerngespräch.',
