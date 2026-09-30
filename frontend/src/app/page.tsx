@@ -498,6 +498,9 @@ export default function Home() {
               >
                 LinkedIn
               </a>
+              <a href="/vitamin-d-rechner" className="transition hover:text-punch">
+                Vitamin-D-Rechner
+              </a>
               <a href="/impressum" className="transition hover:text-punch">
                 Impressum
               </a>

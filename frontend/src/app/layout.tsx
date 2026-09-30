@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Fraunces, Schibsted_Grotesk } from "next/font/google";
+import { Fraunces, Schibsted_Grotesk, Space_Mono } from "next/font/google";
 import "./globals.css";
 
 /* Brand Guide 02 — „Fraunces sagt. Schibsted erklärt."
@@ -21,6 +21,14 @@ const body = Schibsted_Grotesk({
   variable: "--font-body",
   subsets: ["latin"],
   weight: ["400", "500", "600", "700", "800"],
+  display: "swap",
+});
+
+// Zahlen und Labels im Vitamin-D-Rechner. Wird nur dort benutzt.
+const mono = Space_Mono({
+  variable: "--font-mono",
+  subsets: ["latin"],
+  weight: ["400", "700"],
   display: "swap",
 });
 
@@ -46,7 +54,7 @@ export default function RootLayout({
   return (
     <html
       lang="de"
-      className={`${headline.variable} ${body.variable} h-full antialiased`}
+      className={`${headline.variable} ${body.variable} ${mono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">{children}</body>
     </html>

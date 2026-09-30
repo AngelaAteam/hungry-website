@@ -31,6 +31,7 @@ export const nav = {
     { href: '#ablauf', label: 'Ablauf' },
     { href: '#ueber-mich', label: 'Über mich' },
     { href: '#name', label: 'Der Name' },
+    { href: '/vitamin-d-rechner', label: 'Vitamin-D-Rechner' },
   ],
 }
 
