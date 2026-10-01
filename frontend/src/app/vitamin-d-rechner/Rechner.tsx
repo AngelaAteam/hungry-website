@@ -1,21 +1,28 @@
 // Stay Hungry — Vitamin-D-Rechner (von Angela vorbereitet, hier eingebaut)
 //
+// Stand: 2. Fassung vom 30.09.2026. Formeln jetzt nach van Groningen (2010)
+// fuer den Aufbau und Ekwaru (2014) fuer die Erhaltungsdosis.
+//
 // Route: /vitamin-d-rechner  ->  page.tsx (Server-Komponente mit Metadaten
 // sowie Kopf- und Fusszeile) rendert diese Client-Komponente.
 //
-// Geaendert gegenueber Angelas Vorlage:
-//   * Der <link> auf fonts.googleapis.com ist raus. Die Schriften kommen ueber
-//     next/font vom eigenen Server — sonst wuerde bei jedem Aufruf die
-//     IP-Adresse der Besucherin an Google gehen, was der Datenschutz-
-//     erklaerung dieser Seite widerspricht.
-//   * --mono und --sans lesen jetzt die Schrift-Variablen aus layout.tsx.
-// Alles andere ist unveraendert: Formel, Texte, Layout, Farben.
+// >>> BEIM NAECHSTEN UPDATE WIEDER ANWENDEN <<<
+// Geaendert gegenueber Angelas Vorlage, sonst nichts:
+//   1. Der <link> auf fonts.googleapis.com ist raus. Sonst ginge bei jedem
+//      Aufruf die IP-Adresse der Besucherin an Google — das widerspricht
+//      der Datenschutzerklaerung dieser Seite.
+//   2. --mono und --sans lesen die Schrift-Variablen aus layout.tsx
+//      (dort via next/font lokal geladen).
+// Formeln, Faktoren, Texte und Layout sind unveraendert.
 
 "use client";
 
 import { useState } from "react";
 
-const F = 40; // I.E. je kg und ng/ml, Faktor nach Dr. von Helden
+// Aufbau: van Groningen 2010 — Faktor 40 je nmol/l entspricht 100 je ng/ml
+const F_AUFBAU = 100;
+// Erhaltung: Ekwaru 2014 — 2.080 I.E./Tag für 40 ng/ml bei 70 kg -> 0,74 je kg je ng/ml
+const F_ERHALT = 0.74;
 const nf = new Intl.NumberFormat("de-DE");
 const nf1 = new Intl.NumberFormat("de-DE", { maximumFractionDigits: 1 });
 
@@ -50,18 +57,18 @@ export default function VitaminDRechner() {
   const [istRaw, setIstRaw] = useState("20");
   const [zielRaw, setZielRaw] = useState("50");
   const [gewichtRaw, setGewichtRaw] = useState("70");
-  const [tageRaw, setTageRaw] = useState("10");
+  const [tageRaw, setTageRaw] = useState("56");
   const [inNmol, setInNmol] = useState(false);
 
   const istNg = toNum(istRaw, 20) / (inNmol ? 2.5 : 1);
   const zielNg = toNum(zielRaw, 50);
   const kg = toNum(gewichtRaw, 70);
-  const tage = Math.max(1, Math.round(toNum(tageRaw, 10)));
+  const tage = Math.max(1, Math.round(toNum(tageRaw, 56)));
 
   const luecke = Math.max(0, zielNg - istNg);
-  const gesamt = round100(luecke * kg * F);
+  const gesamt = round100(luecke * kg * F_AUFBAU);
   const proTag = round100(gesamt / tage);
-  const erhalt = round100(kg * F);
+  const erhalt = round100(zielNg * kg * F_ERHALT);
 
   const stufe = STUFEN.find((s) => istNg < s.max)!;
 
@@ -86,8 +93,9 @@ export default function VitaminDRechner() {
     warnung = (
       <>
         <strong>{nf.format(proTag)} I.E. pro Tag sind sehr hoch.</strong> Ab 10.000 I.E. täglich
-        steigt das Risiko einer Überdosierung deutlich. Verteile die Aufbaumenge über mehr Tage oder
-        besprich die Dosis vorher ärztlich.
+        steigt das Risiko einer Überdosierung deutlich. Verteile die Aufbaumenge über mehr Tage — bei{" "}
+        {Math.ceil(gesamt / 4000)} Tagen bliebe die Tagesdosis unter 4.000 I.E. — oder besprich die
+        Dosis vorher ärztlich.
       </>
     );
   } else if (proTag > 4000) {
@@ -117,8 +125,8 @@ export default function VitaminDRechner() {
         <h1 className="vdr-h1">Vitamin-D-Rechner</h1>
         <p className="vdr-lede">
           Rechnet aus Blutwert, Zielwert und Körpergewicht die Aufbaumenge und die Erhaltungsdosis.
-          Nach der Formel von Dr.&nbsp;von&nbsp;Helden mit dem Faktor 40&nbsp;I.E. je Kilogramm und
-          ng/ml. Alles läuft im Browser, nichts wird gesendet.
+          Nach der Ladedosis-Formel von van&nbsp;Groningen (2010), die Erhaltungsdosis kalibriert an
+          der Dosis-Wirkungs-Studie von Ekwaru (2014). Alles läuft im Browser, nichts wird gesendet.
         </p>
 
         <section className="vdr-sec">
@@ -187,7 +195,11 @@ export default function VitaminDRechner() {
                 />
                 <span className="vdr-unit">ng/ml</span>
               </div>
-              <p className="vdr-hint">Üblicher Korridor: 40 bis 60 ng/ml (100 bis 150 nmol/l).</p>
+              <p className="vdr-hint">
+                {zielNg > 60
+                  ? "Über 60 ng/ml. Oberhalb dieses Werts ist kein zusätzlicher Nutzen belegt, und die Formel rechnet dort eher zu knapp."
+                  : "Üblicher Korridor: 40 bis 60 ng/ml (100 bis 150 nmol/l)."}
+              </p>
             </div>
 
             <div className="vdr-field">
@@ -198,7 +210,7 @@ export default function VitaminDRechner() {
                   type="number"
                   inputMode="numeric"
                   min={1}
-                  max={180}
+                  max={365}
                   step={1}
                   value={tageRaw}
                   onChange={(e) => setTageRaw(e.target.value)}
@@ -206,7 +218,8 @@ export default function VitaminDRechner() {
                 <span className="vdr-unit">Tage</span>
               </div>
               <p className="vdr-hint">
-                Über wie viele Tage die Aufbaumenge verteilt wird. Kurz heißt hoch dosiert.
+                Über wie viele Tage die Aufbaumenge verteilt wird. Je kürzer, desto höher die
+                Tagesdosis.
               </p>
             </div>
           </div>
@@ -277,7 +290,8 @@ export default function VitaminDRechner() {
                 <small>I.E. / Tag</small>
               </div>
               <div className="vdr-cell-note">
-                Dauerhaft, {F} I.E. je kg. Entspricht {nf.format(Math.round(erhalt / 40))} µg pro Tag.
+                Dauerhaft, um {nf1.format(zielNg)} ng/ml zu halten. Entspricht{" "}
+                {nf.format(Math.round(erhalt / 40))} µg pro Tag.
               </div>
             </div>
           </div>
@@ -316,19 +330,33 @@ export default function VitaminDRechner() {
           <h2 className="vdr-h2">So wird gerechnet</h2>
           <div className="vdr-prose">
             <p className="vdr-formula">
-              Aufbaumenge (I.E.) = (Zielwert − Istwert) × Gewicht in kg × 40
+              Aufbaumenge (I.E.) = (Zielwert − Istwert) × Gewicht in kg × 100
             </p>
-            <p className="vdr-formula">Erhaltungsdosis (I.E./Tag) = Gewicht in kg × 40</p>
+            <p className="vdr-formula">
+              Erhaltungsdosis (I.E./Tag) = Zielwert × Gewicht in kg × 0,74
+            </p>
             <p>
-              Der Faktor 40 ist ein Mittelwert. Wie stark der Spiegel tatsächlich steigt, hängt von
-              Körperzusammensetzung, Aufnahme im Darm und Sonnenzeit ab — deshalb nach acht bis zwölf
+              Der Faktor 100 stammt aus der Ladedosis-Studie von van Groningen (2010, 208
+              Teilnehmende). Dort steht er als 40 bei einem Blutwert in nmol/l — in ng/ml gerechnet
+              sind das 100, weil 1 ng/ml = 2,5 nmol/l entspricht.
+            </p>
+            <p>
+              Die 0,74 der Erhaltungsdosis kommen aus Ekwaru (2014, 17.614 Personen):
+              normalgewichtige Erwachsene brauchten dort rund 2.080 I.E. am Tag, um 40 ng/ml zu
+              halten.
+            </p>
+            <p>
+              Beide Faktoren sind Mittelwerte. Wie stark der Spiegel tatsächlich steigt, hängt von
+              Körperzusammensetzung, Aufnahme im Darm und Sonnenzeit ab. Ab etwa 60 ng/ml flacht die
+              Wirkung zusätzlicher Dosis ab, dort rechnet die Formel eher zu knapp. Bei einem BMI
+              über 30 eher das 1,5- bis 2-Fache ansetzen. In allen Fällen gilt: nach acht bis zwölf
               Wochen nachmessen statt weiterrechnen.
             </p>
             <p>Umrechnungen: 1 ng/ml = 2,5 nmol/l. 1 µg Vitamin D = 40 I.E.</p>
             <p>
-              <strong>Kofaktoren:</strong> Magnesium wird für die Umwandlung in die aktive Form
-              gebraucht. Vitamin K2 (MK7, all-trans) wird in der Praxis mit 2 bis 3 µg je kg
-              Körpergewicht angesetzt.
+              <strong>Kofaktor Magnesium:</strong> Die Enzyme, die Vitamin D in die wirksamen Formen
+              umbauen, brauchen Magnesium. Bei Magnesiummangel bleibt eine Vitamin-D-Gabe
+              entsprechend wirkungsarm.
             </p>
           </div>
         </section>
