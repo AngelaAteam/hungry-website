@@ -117,15 +117,6 @@ const TYPES = {
   },
 } as const
 
-/* >>> HIER DEN OEFFENTLICHEN NOTION-FORMULAR-LINK EINTRAGEN <<<
-   In Notion: Datenbank „Fragebogen Stoffwechseltyp" -> Ansicht
-   „Formular fuer Kundinnen" -> Teilen -> Link kopieren.
-   Das muss der oeffentliche Formular-Link sein (notion.so/form/... o. ae.),
-   NICHT der interne Datenbank-Link app.notion.com/p/... — der fuehrt
-   Kundinnen auf eine Anmeldemaske und zeigt Eingeweihten alle Antworten.
-   Solange hier "" steht, erscheint der Knopf einfach nicht. */
-const NOTION_FORMULAR = ''
-
 const TOTAL = BLOCKS.reduce((s, b) => s + b.q.length, 0) // 30
 const SPEICHER = 'sh-stoffwechsel'
 
@@ -139,6 +130,11 @@ export default function Fragebogen() {
   const [scharf, setScharf] = useState(false)
   const [notiz, setNotiz] = useState('')
   const [kopierText, setKopierText] = useState<string | null>(null)
+  // Versand an Notion
+  const [einverstanden, setEinverstanden] = useState(false)
+  const [sendet, setSendet] = useState(false)
+  const [gesendet, setGesendet] = useState(false)
+  const [sendeFehler, setSendeFehler] = useState('')
 
   // Erst nach dem Laden im Browser: gespeicherte Antworten und heutiges Datum.
   // (Nicht beim Rendern, sonst weicht der Server vom Browser ab.)
@@ -212,6 +208,40 @@ export default function Fragebogen() {
       .writeText(text)
       .then(() => { setNotiz('Kopiert.'); setKopierText(null) })
       .catch(() => { setKopierText(text); setNotiz('Kopieren nicht möglich. Text markiert, bitte mit Cmd+C kopieren.') })
+  }
+
+  async function senden() {
+    setSendeFehler('')
+    if (!fertig) {
+      setSendeFehler('Bitte beantworte erst alle 30 Fragen.')
+      return
+    }
+    if (!vorname.trim()) {
+      setSendeFehler('Bitte trag oben deinen Namen ein.')
+      return
+    }
+    if (!einverstanden) {
+      setSendeFehler('Bitte setz das Häkchen beim Einverständnis.')
+      return
+    }
+    setSendet(true)
+    try {
+      const res = await fetch('/api/fragebogen', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name: vorname.trim(), einverstaendnis: true, antworten }),
+      })
+      const data = await res.json().catch(() => ({}))
+      if (res.ok && data.ok) {
+        setGesendet(true)
+      } else {
+        setSendeFehler(data.fehler || 'Das hat leider nicht geklappt.')
+      }
+    } catch {
+      setSendeFehler('Keine Verbindung. Bist du online?')
+    } finally {
+      setSendet(false)
+    }
   }
 
   function loeschen() {
@@ -396,15 +426,44 @@ export default function Fragebogen() {
             </div>
           )}
 
+          {/* --- Antworten an Angela schicken --- */}
+          <div className="fb-send">
+            {gesendet ? (
+              <p className="fb-sent">
+                <strong>Angekommen.</strong> Deine Antworten liegen jetzt bei Angela. Sie meldet sich
+                bei dir.
+              </p>
+            ) : (
+              <>
+                <label className="fb-check">
+                  <input
+                    type="checkbox"
+                    checked={einverstanden}
+                    onChange={(e) => { setEinverstanden(e.target.checked); setSendeFehler('') }}
+                  />
+                  <span>
+                    Angela speichert meine Antworten in ihrem privaten Notion-Bereich und verwendet
+                    sie ausschließlich für meinen Fahrplan. Keine Weitergabe an Dritte. Löschung
+                    jederzeit auf Wunsch.
+                  </span>
+                </label>
+                <button
+                  className="fb-btn fb-primary fb-send-btn"
+                  type="button"
+                  onClick={senden}
+                  disabled={sendet}
+                >
+                  {sendet ? 'Wird gesendet …' : 'Antworten an Angela schicken'}
+                </button>
+                {sendeFehler && <p className="fb-error">{sendeFehler}</p>}
+              </>
+            )}
+          </div>
+
           <div className="fb-actions">
-            <button className="fb-btn fb-primary" type="button" onClick={kopieren}>
+            <button className="fb-btn" type="button" onClick={kopieren}>
               Ergebnis kopieren
             </button>
-            {NOTION_FORMULAR && (
-              <a className="fb-btn" href={NOTION_FORMULAR} target="_blank" rel="noopener noreferrer">
-                Antworten an Angela schicken →
-              </a>
-            )}
             <button className="fb-btn" type="button" onClick={loeschen}>
               {scharf ? 'Wirklich löschen?' : 'Alle Antworten löschen'}
             </button>
@@ -491,6 +550,14 @@ const CSS = `
 #shd-fb table.fb-blocks th{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
 #shd-fb table.fb-blocks td.fb-n{font-family:var(--mono);text-align:right}
 #shd-fb .fb-tablebox{overflow-x:auto}
+#shd-fb .fb-send{margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
+#shd-fb .fb-check{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.5;cursor:pointer;max-width:62ch}
+#shd-fb .fb-check input{margin-top:3px;width:18px;height:18px;accent-color:var(--punch);flex:0 0 auto}
+#shd-fb .fb-send-btn{margin-top:14px}
+#shd-fb .fb-send-btn:disabled{opacity:.6;cursor:default}
+#shd-fb .fb-error{margin-top:10px;font-size:14px;color:var(--head);font-weight:600}
+#shd-fb .fb-sent{margin:0;padding:14px 16px;border-left:3px solid var(--punch);background:var(--soft);font-size:15px}
+#shd-fb .fb-sent strong{color:var(--head)}
 #shd-fb .fb-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
 #shd-fb .fb-note{font-size:13px;color:var(--muted);margin-top:8px;min-height:1.2em}
 #shd-fb .fb-disclaimer{margin-top:34px;background:var(--soft);border-radius:4px;padding:12px 14px;font-size:13.5px}

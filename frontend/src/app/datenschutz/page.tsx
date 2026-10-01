@@ -75,7 +75,30 @@ export default function Datenschutz() {
         </p>
       </Section>
 
-      <Section title="5. Reichweitenmessung (Google Analytics)">
+      <Section title="5. Stoffwechseltyp-Fragebogen">
+        <p>
+          Der Fragebogen unter <code>/fragebogen</code> wertet deine Antworten zunächst nur in deinem
+          Browser aus. Dein Ergebnis siehst du sofort, ohne dass etwas gesendet wird. Zusätzlich
+          werden deine Antworten lokal in deinem Browser zwischengespeichert, damit du die Seite
+          schließen und später weitermachen kannst. Diese Zwischenspeicherung kannst du jederzeit
+          über den Knopf „Alle Antworten löschen" beenden.
+        </p>
+        <p>
+          Erst wenn du auf „Antworten an Angela schicken" klickst und das Einverständnis setzt,
+          werden dein Name und deine 30 Antworten an den Server dieser Website und von dort an
+          Notion übertragen, wo sie in einem privaten, nicht öffentlichen Bereich gespeichert werden.
+          Rechtsgrundlage ist deine Einwilligung (Art. 6 Abs. 1 lit. a DSGVO). Die Angaben dienen
+          ausschließlich der Erstellung deines Ernährungs- und Trainingsfahrplans und werden nicht an
+          Dritte weitergegeben. Du kannst die Löschung jederzeit formlos verlangen.
+        </p>
+        <p>
+          Anbieter ist Notion Labs, Inc., USA. Notion ist unter dem EU-US Data Privacy Framework
+          zertifiziert; ergänzend bestehen Standardvertragsklauseln. Ohne Klick auf den Absende-Knopf
+          verlässt keine deiner Antworten deinen Browser.
+        </p>
+      </Section>
+
+      <Section title="6. Reichweitenmessung (Google Analytics)">
         <p>
           Google Analytics ist auf dieser Seite vorbereitet, aber standardmäßig nicht aktiv. Sollte es
           aktiviert werden, erscheint vorher ein Hinweisbanner. Es wird erst nach deiner ausdrücklichen
@@ -84,7 +107,7 @@ export default function Datenschutz() {
         </p>
       </Section>
 
-      <Section title="6. Daten im Coaching">
+      <Section title="7. Daten im Coaching">
         <p>
           Wenn du am Coaching teilnimmst, verarbeite ich darüber hinaus die Angaben, die du mir in den
           Fragebögen und in unseren Gesprächen gibst. Dafür nutze ich Notion und KI-gestützte Werkzeuge.
@@ -93,7 +116,7 @@ export default function Datenschutz() {
         </p>
       </Section>
 
-      <Section title="7. Deine Rechte">
+      <Section title="8. Deine Rechte">
         <p>
           Du hast das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung,
           Datenübertragbarkeit sowie Widerspruch gegen Verarbeitungen, die auf berechtigtem Interesse
