@@ -658,5 +658,11 @@
       "pflicht": false,
       "abschnitt": "Zum Schluss"
     }
-  ]
+  ],
+  "naechster": {
+    "id": "sport",
+    "titel": "Sport & Training",
+    "hinweis": "Noch ein zweiter, kürzerer Teil: 20 Fragen zu Sport, Alltagsbewegung und was dir zur Verfügung steht. Etwa 5 Minuten."
+  },
+  "abschlussText": "Vielen Dank für deine Antworten – ich freue mich, diese mit dir in unserem Call zu besprechen. In dem Termin legen wir dann deinen persönlichen Fahrplan fest."
 }

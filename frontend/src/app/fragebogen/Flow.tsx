@@ -32,6 +32,11 @@ export type Bogen = {
   einverstaendnisText: string
   abschnitte: string[]
   fragen: Frage[]
+  /* Optional: direkt im Anschluss auszufuellender zweiter Bogen.
+     Damit reicht EIN Link an die Kundin statt zwei. */
+  naechster?: { id: string; titel: string; hinweis: string }
+  /* Abschluss-Text von Angela. Erscheint, wenn kein weiterer Bogen folgt. */
+  abschlussText?: string
 }
 
 type Antwort = string | string[] | number
@@ -67,6 +72,7 @@ export default function Flow({ bogen }: { bogen: Bogen }) {
   const [hinweis, setHinweis] = useState('')
   const [sendet, setSendet] = useState(false)
   const [fehler, setFehler] = useState('')
+  const [falle, setFalle] = useState('') // Honigtopf gegen Bots
 
   const abschnitte = bogen.abschnitte
   const letzterAbschnitt = abschnitte.length
@@ -140,7 +146,7 @@ export default function Flow({ bogen }: { bogen: Bogen }) {
           email: stand.email.trim(),
           einverstaendnis: true,
           antworten: stand.antworten,
-          falle: '', // Honigtopf — Bots fuellen ihn, Menschen sehen ihn nicht
+          falle, // Honigtopf — Bots fuellen ihn, Menschen sehen ihn nicht
         }),
       })
       const data = await res.json().catch(() => ({}))
@@ -165,23 +171,39 @@ export default function Flow({ bogen }: { bogen: Bogen }) {
     return (
       <div className="mx-auto max-w-3xl px-5 py-14">
         <div className="rounded-[1.5rem] border border-ink/10 bg-white/70 p-7">
-          <p className="label text-berry">Geschafft</p>
+          <p className="label text-berry">{bogen.naechster ? 'Halbzeit' : 'Geschafft'}</p>
           <h1 className="mt-4 font-headline text-4xl leading-tight text-ink" style={{ fontWeight: 700 }}>
-            Danke, {stand.vorname}.
+            {bogen.naechster ? `Erster Teil geschafft, ${stand.vorname}.` : `Danke, ${stand.vorname}.`}
           </h1>
           <p className="measure mt-5 leading-relaxed text-muted">
-            Deine Antworten sind bei mir angekommen. Ich schaue sie mir in Ruhe an und melde mich
-            bei dir — der nächste Schritt ist unsere Fahrplan-Session.
+            {bogen.naechster ? 'Deine Antworten sind bei mir angekommen.' : bogen.abschlussText}
           </p>
-          <p className="measure mt-4 text-sm leading-relaxed text-muted">
+
+          {bogen.naechster ? (
+            <>
+              <p className="measure mt-5 leading-relaxed text-ink">{bogen.naechster.hinweis}</p>
+              <a
+                href={`/fragebogen/${bogen.naechster.id}`}
+                className="mt-7 inline-block rounded-full bg-punch px-7 py-3.5 text-sm font-semibold text-ink transition hover:brightness-105"
+              >
+                Weiter zu {bogen.naechster.titel} →
+              </a>
+              <p className="measure mt-4 text-sm leading-relaxed text-muted">
+                Du kannst auch später weitermachen — der Link funktioniert weiterhin.
+              </p>
+            </>
+          ) : (
+            <a
+              href="/"
+              className="mt-8 inline-block rounded-full bg-punch px-7 py-3.5 text-sm font-semibold text-ink transition hover:brightness-105"
+            >
+              Zur Startseite
+            </a>
+          )}
+
+          <p className="measure mt-6 text-sm leading-relaxed text-muted">
             Dein Zwischenstand auf diesem Gerät wurde gelöscht.
           </p>
-          <a
-            href="/"
-            className="mt-8 inline-block rounded-full bg-punch px-7 py-3.5 text-sm font-semibold text-ink transition hover:brightness-105"
-          >
-            Zur Startseite
-          </a>
         </div>
       </div>
     )
@@ -222,6 +244,13 @@ export default function Flow({ bogen }: { bogen: Bogen }) {
               onChange={(e) => merke({ ...stand, email: e.target.value })} />
             <span className="text-xs text-muted">Damit ich deine Antworten dir zuordnen kann.</span>
           </label>
+
+          {/* Honigtopf: fuer Menschen unsichtbar, Bots fuellen ihn aus */}
+          <input
+            type="text" tabIndex={-1} autoComplete="off" aria-hidden="true"
+            value={falle} onChange={(e) => setFalle(e.target.value)}
+            style={{ position: 'absolute', left: '-9999px', width: 1, height: 1, opacity: 0 }}
+          />
 
           <label className="mt-2 flex cursor-pointer items-start gap-3 rounded-2xl border border-ink/10 bg-white/60 p-4">
             <input type="checkbox" className="mt-1 h-5 w-5 shrink-0 accent-punch"
