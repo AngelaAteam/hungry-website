@@ -1,0 +1,317 @@
+{
+  "id": "sport",
+  "titel": "Sport & Training",
+  "untertitel": "Wie du dich bewegst, was dir zur Verfügung steht und was du erreichen willst.",
+  "notionDatenbank": "13534f23-90f1-4350-925e-f2e70545e3aa",
+  "einverstaendnisFeld": "21 Einverständnis",
+  "einverstaendnisText": "Ich speichere deine Antworten in meinem privaten Notion-Bereich und verwende sie ausschließlich für deinen Fahrplan. Keine Weitergabe an Dritte. Löschung jederzeit auf Wunsch.",
+  "abschnitte": [
+    "Dein Sport heute",
+    "Alltag und Bewegung",
+    "Essen rund ums Training",
+    "Krafttraining",
+    "Dein Körper",
+    "Dein Rahmen",
+    "Ziele"
+  ],
+  "fragen": [
+    {
+      "feld": "01 Sportarten",
+      "nr": "01",
+      "frage": "Was machst du aktuell an Sport? Kreuz alles an was du in den letzten 4 Wochen mindestens zweimal gemacht hast.",
+      "typ": "multi_select",
+      "pflicht": false,
+      "abschnitt": "Dein Sport heute",
+      "optionen": [
+        "Laufen",
+        "Radfahren",
+        "Schwimmen",
+        "Krafttraining im Studio",
+        "Krafttraining zuhause",
+        "Yoga oder Pilates",
+        "Kurse oder Gruppentraining",
+        "Mannschaftssport",
+        "Wandern",
+        "Klettern oder Bouldern",
+        "Tanzen",
+        "Aktuell gar nichts"
+      ]
+    },
+    {
+      "feld": "02 Einheiten pro Woche",
+      "nr": "02",
+      "frage": "Wie viele geplante Sport-Einheiten hast du pro Woche? Nur wofür du dir bewusst Zeit nimmst - Laufrunde Studio Kurs Yoga. Nicht mitzählen: Radweg zur Arbeit Spaziergänge Treppen. Danach frage ich getrennt.",
+      "typ": "select",
+      "pflicht": false,
+      "abschnitt": "Dein Sport heute",
+      "optionen": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6 oder mehr"
+      ]
+    },
+    {
+      "feld": "03 Dauer je Einheit",
+      "nr": "03",
+      "frage": "Wie lange dauert eine typische Einheit?",
+      "typ": "select",
+      "pflicht": false,
+      "abschnitt": "Dein Sport heute",
+      "optionen": [
+        "unter 30 Min",
+        "30-45 Min",
+        "45-60 Min",
+        "60-90 Min",
+        "über 90 Min",
+        "sehr unterschiedlich"
+      ]
+    },
+    {
+      "feld": "04 Anstrengung 1-10",
+      "nr": "04",
+      "frage": "Wie anstrengend fühlt sich dein Training normalerweise an? 1 = ich könnte mich locker unterhalten. 5 = ich schwitze und kann noch in kurzen Sätzen sprechen. 8 = außer Atem Sprechen geht kaum. 10 = komplett am Limit.",
+      "typ": "select",
+      "pflicht": false,
+      "abschnitt": "Dein Sport heute",
+      "optionen": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10"
+      ]
+    },
+    {
+      "feld": "05 Arbeitstag",
+      "nr": "05",
+      "frage": "Wie sieht dein Arbeitstag körperlich aus? Denk an einen normalen Arbeitstag.",
+      "typ": "select",
+      "pflicht": false,
+      "abschnitt": "Alltag und Bewegung",
+      "optionen": [
+        "Überwiegend sitzend",
+        "Gemischt",
+        "Überwiegend stehend oder gehend",
+        "Körperlich anstrengend"
+      ]
+    },
+    {
+      "feld": "06 Alltagswege",
+      "nr": "06",
+      "frage": "Wie legst du deine Alltagswege zurück? Einkaufen Arbeitsweg Kinder bringen - wie kommst du normalerweise herum?",
+      "typ": "multi_select",
+      "pflicht": false,
+      "abschnitt": "Alltag und Bewegung",
+      "optionen": [
+        "Zu Fuß",
+        "Mit dem Rad",
+        "Öffentliche Verkehrsmittel",
+        "Auto",
+        "Kaum unterwegs - viel Homeoffice"
+      ]
+    },
+    {
+      "feld": "07 Zu Fuß pro Tag",
+      "nr": "07",
+      "frage": "Wie viel bist du an einem normalen Tag zu Fuß unterwegs? Alles zusammengerechnet: Spaziergang Wege Treppen Hin- und Herlaufen.",
+      "typ": "select",
+      "pflicht": false,
+      "abschnitt": "Alltag und Bewegung",
+      "optionen": [
+        "unter 15 Minuten",
+        "15-30 Minuten",
+        "30-60 Minuten",
+        "1-2 Stunden",
+        "mehr als 2 Stunden"
+      ]
+    },
+    {
+      "feld": "08 Essen vor Training",
+      "nr": "08",
+      "frage": "Isst du normalerweise etwas bevor du trainierst? Ohne Wertung - ich frage weil es erklärt wie sich das Training für dich anfühlt.",
+      "typ": "select",
+      "pflicht": false,
+      "abschnitt": "Essen rund ums Training",
+      "optionen": [
+        "Ja - eine richtige Mahlzeit",
+        "Ja - eine Kleinigkeit",
+        "Nur Kaffee",
+        "Nein - ich trainiere nüchtern",
+        "Kommt darauf an wann ich trainiere"
+      ]
+    },
+    {
+      "feld": "09 Essen nach Training",
+      "nr": "09",
+      "frage": "Und isst du nach dem Training?",
+      "typ": "select",
+      "pflicht": false,
+      "abschnitt": "Essen rund ums Training",
+      "optionen": [
+        "Direkt danach eine Mahlzeit oder einen Shake",
+        "Innerhalb von 1-2 Stunden",
+        "Erst zur nächsten regulären Mahlzeit",
+        "Oft gar nicht mehr richtig"
+      ]
+    },
+    {
+      "feld": "10 Kraft-Erfahrung",
+      "nr": "10",
+      "frage": "Wie viel Erfahrung hast du mit Krafttraining?",
+      "typ": "select",
+      "pflicht": false,
+      "abschnitt": "Krafttraining",
+      "optionen": [
+        "Noch nie gemacht",
+        "Ein paar Mal ausprobiert",
+        "Phasenweise mit längeren Pausen",
+        "Seit etwa einem Jahr regelmäßig",
+        "Seit mehreren Jahren regelmäßig"
+      ]
+    },
+    {
+      "feld": "11 Sicherheit Grundübungen",
+      "nr": "11",
+      "frage": "Wie sicher fühlst du dich bei Übungen wie Kniebeuge Kreuzheben oder Rudern?",
+      "typ": "select",
+      "pflicht": false,
+      "abschnitt": "Krafttraining",
+      "optionen": [
+        "Ich weiß nicht was das ist",
+        "Kenne ich - traue mich aber nicht ran",
+        "Geht so - unsicher ob ich es richtig mache",
+        "Ziemlich sicher",
+        "Sehr sicher"
+      ]
+    },
+    {
+      "feld": "12 Ausstattung",
+      "nr": "12",
+      "frage": "Was steht dir zum Trainieren zur Verfügung?",
+      "typ": "multi_select",
+      "pflicht": false,
+      "abschnitt": "Krafttraining",
+      "optionen": [
+        "Fitnessstudio mit Geräten",
+        "Kurzhanteln",
+        "Langhantel",
+        "Kettlebell",
+        "Widerstandsbänder",
+        "Klimmzugstange",
+        "Turnringe oder TRX",
+        "Matte",
+        "Bank oder stabile Box",
+        "Nichts davon - nur mein Körpergewicht"
+      ]
+    },
+    {
+      "feld": "13 Beschwerden",
+      "nr": "13",
+      "frage": "Hast du gerade Schmerzen oder Einschränkungen?",
+      "typ": "multi_select",
+      "pflicht": false,
+      "abschnitt": "Dein Körper",
+      "optionen": [
+        "Nein - alles gut",
+        "Unterer Rücken",
+        "Nacken oder Schultern",
+        "Knie",
+        "Hüfte",
+        "Füße oder Achillessehne",
+        "Handgelenke oder Ellbogen",
+        "Beckenboden",
+        "Etwas anderes"
+      ]
+    },
+    {
+      "feld": "14 Beschwerden Details",
+      "nr": "14",
+      "frage": "Wenn ja - erzähl kurz was los ist. Seit wann wobei tut es weh warst du damit schon bei jemandem?",
+      "typ": "text",
+      "pflicht": false,
+      "abschnitt": "Dein Körper"
+    },
+    {
+      "feld": "15 Verletzung letztes Jahr",
+      "nr": "15",
+      "frage": "Warst du im letzten Jahr verletzt oder länger raus? Auch Operationen Schwangerschaft längere Krankheit oder einfach eine lange Pause.",
+      "typ": "text",
+      "pflicht": false,
+      "abschnitt": "Dein Körper"
+    },
+    {
+      "feld": "16 Tage realistisch",
+      "nr": "16",
+      "frage": "Wie viele Tage pro Woche kannst du realistisch trainieren? Nicht was du dir wünschst - was in deine Woche passt auch in einer stressigen.",
+      "typ": "select",
+      "pflicht": false,
+      "abschnitt": "Dein Rahmen",
+      "optionen": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5 oder mehr"
+      ]
+    },
+    {
+      "feld": "17 Zeit je Einheit",
+      "nr": "17",
+      "frage": "Wie viel Zeit hast du dann pro Einheit?",
+      "typ": "select",
+      "pflicht": false,
+      "abschnitt": "Dein Rahmen",
+      "optionen": [
+        "20 Min",
+        "30 Min",
+        "45 Min",
+        "60 Min",
+        "mehr als 60 Min"
+      ]
+    },
+    {
+      "feld": "18 Spaß und Abneigung",
+      "nr": "18",
+      "frage": "Was macht dir Spaß - und was überhaupt nicht? Ehrlich. Ein Plan den du hasst machst du nicht.",
+      "typ": "text",
+      "pflicht": false,
+      "abschnitt": "Dein Rahmen"
+    },
+    {
+      "feld": "19 Trainingsziele",
+      "nr": "19",
+      "frage": "Was willst du mit dem Training erreichen?",
+      "typ": "multi_select",
+      "pflicht": false,
+      "abschnitt": "Ziele",
+      "optionen": [
+        "Mehr Energie im Alltag",
+        "Stärker werden",
+        "Muskeln aufbauen",
+        "Ausdauer verbessern",
+        "Gewicht verändern",
+        "Beweglicher werden",
+        "Schmerzfrei werden",
+        "Wieder Spaß an Bewegung haben",
+        "Etwas Bestimmtes schaffen"
+      ]
+    },
+    {
+      "feld": "20 Sonstiges",
+      "nr": "20",
+      "frage": "Gibt es sonst noch etwas das ich wissen sollte? Freiwillig - alles was oben nicht gepasst hat.",
+      "typ": "text",
+      "pflicht": false,
+      "abschnitt": "Ziele"
+    }
+  ]
+}

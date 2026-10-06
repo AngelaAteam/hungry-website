@@ -1,0 +1,662 @@
+{
+  "id": "energie",
+  "titel": "Energie & Alltag",
+  "untertitel": "Wie dein Tag läuft, wie du schläfst, isst und dich fühlst.",
+  "notionDatenbank": "f8155cdd-867d-402e-b469-a553a41290d1",
+  "einverstaendnisFeld": "42 Einverständnis",
+  "einverstaendnisText": "Ich speichere deine Antworten in meinem privaten Notion-Bereich und verwende sie ausschließlich für deinen Fahrplan. Keine Weitergabe an Dritte. Löschung jederzeit auf Wunsch.",
+  "abschnitte": [
+    "Energie",
+    "Koffein",
+    "Schlaf",
+    "Alkohol und Nikotin",
+    "Essen",
+    "Trinken und Heißhunger",
+    "Dein Körper",
+    "Zyklus",
+    "Kopf und Stress",
+    "Gesundheit",
+    "Zum Schluss"
+  ],
+  "fragen": [
+    {
+      "feld": "01 Energieverlauf",
+      "nr": "01",
+      "frage": "Wie ist deine Energie über den Tag verteilt?",
+      "typ": "select",
+      "pflicht": false,
+      "abschnitt": "Energie",
+      "optionen": [
+        "Ziemlich gleichmäßig",
+        "Morgens gut - nachmittags kommt ein Loch",
+        "Morgens schwer - wird im Lauf des Tages besser",
+        "Durchgehend niedrig",
+        "Sehr schwankend - ich kann es nicht vorhersagen"
+      ]
+    },
+    {
+      "feld": "02 Erholt aufgewacht",
+      "nr": "02",
+      "frage": "An wie vielen der letzten 7 Tage bist du erholt aufgewacht? Nicht ausgeschlafen im Sinne von genug Stunden - sondern wirklich erholt.",
+      "typ": "select",
+      "pflicht": false,
+      "abschnitt": "Energie",
+      "optionen": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7"
+      ]
+    },
+    {
+      "feld": "03 Energie 1-10",
+      "nr": "03",
+      "frage": "Wie viel Energie hast du gerade insgesamt? 1 = ich schleppe mich durch den Tag. 5 = es geht aber ich habe keine Reserven. 10 = ich bin voller Energie.",
+      "typ": "select",
+      "pflicht": false,
+      "abschnitt": "Energie",
+      "optionen": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10"
+      ]
+    },
+    {
+      "feld": "04 Koffein pro Tag",
+      "nr": "04",
+      "frage": "Wie viel Koffein trinkst du am Tag? Kaffee Schwarz- oder Grüntee Energydrinks zusammengerechnet.",
+      "typ": "select",
+      "pflicht": false,
+      "abschnitt": "Koffein",
+      "optionen": [
+        "gar keins",
+        "1 Tasse",
+        "2 Tassen",
+        "3 Tassen",
+        "4 oder mehr"
+      ]
+    },
+    {
+      "feld": "05 Letztes Koffein",
+      "nr": "05",
+      "frage": "Wann trinkst du die letzte?",
+      "typ": "select",
+      "pflicht": false,
+      "abschnitt": "Koffein",
+      "optionen": [
+        "vor 12 Uhr",
+        "12-14 Uhr",
+        "14-16 Uhr",
+        "16-18 Uhr",
+        "nach 18 Uhr"
+      ]
+    },
+    {
+      "feld": "06 Ohne Koffein",
+      "nr": "06",
+      "frage": "Kommst du ohne Koffein in den Tag?",
+      "typ": "select",
+      "pflicht": false,
+      "abschnitt": "Koffein",
+      "optionen": [
+        "Ja - problemlos",
+        "Geht - aber ist zäh",
+        "Nein - ohne läuft nichts"
+      ]
+    },
+    {
+      "feld": "07 Schlafdauer",
+      "nr": "07",
+      "frage": "Wie viele Stunden schläfst du typischerweise?",
+      "typ": "select",
+      "pflicht": false,
+      "abschnitt": "Schlaf",
+      "optionen": [
+        "unter 5",
+        "5-6",
+        "6-7",
+        "7-8",
+        "mehr als 8",
+        "sehr unterschiedlich"
+      ]
+    },
+    {
+      "feld": "08a Bettzeit",
+      "nr": "08a",
+      "frage": "Wann gehst du an einem normalen Wochentag ins Bett? Die Uhrzeit sagt etwas anderes als die Stundenzahl - spät ins Bett und spät raus ist nicht dasselbe wie früh und früh.",
+      "typ": "text",
+      "pflicht": false,
+      "abschnitt": "Schlaf"
+    },
+    {
+      "feld": "08b Aufstehzeit",
+      "nr": "08b",
+      "frage": "Und wann stehst du auf? An einem normalen Wochentag.",
+      "typ": "text",
+      "pflicht": false,
+      "abschnitt": "Schlaf"
+    },
+    {
+      "feld": "09 Schlafqualität",
+      "nr": "09",
+      "frage": "Wie schläfst du? Mehrere Antworten möglich.",
+      "typ": "multi_select",
+      "pflicht": false,
+      "abschnitt": "Schlaf",
+      "optionen": [
+        "Ich schlafe gut durch und wache erholt auf",
+        "Einschlafen dauert lang",
+        "Ich wache nachts auf und finde schwer zurück",
+        "Ich wache sehr früh auf und kann nicht mehr einschlafen",
+        "Ich schlafe durch - bin morgens trotzdem müde",
+        "Ich wache mit Herzklopfen oder Hunger auf"
+      ]
+    },
+    {
+      "feld": "10 Alkohol",
+      "nr": "10",
+      "frage": "Wie oft trinkst du Alkohol?",
+      "typ": "select",
+      "pflicht": false,
+      "abschnitt": "Alkohol und Nikotin",
+      "optionen": [
+        "nie",
+        "1-2x im Monat",
+        "1-2x pro Woche",
+        "3-4x pro Woche",
+        "fast täglich"
+      ]
+    },
+    {
+      "feld": "11 Nikotin",
+      "nr": "11",
+      "frage": "Rauchst du oder nimmst du Nikotin?",
+      "typ": "select",
+      "pflicht": false,
+      "abschnitt": "Alkohol und Nikotin",
+      "optionen": [
+        "Nein",
+        "Gelegentlich",
+        "Täglich",
+        "Vapes oder Pouches"
+      ]
+    },
+    {
+      "feld": "12 Mahlzeiten pro Tag",
+      "nr": "12",
+      "frage": "Wie viele Mahlzeiten isst du an einem normalen Tag? Snacks mitgezählt.",
+      "typ": "select",
+      "pflicht": false,
+      "abschnitt": "Essen",
+      "optionen": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5 oder mehr",
+        "sehr unterschiedlich"
+      ]
+    },
+    {
+      "feld": "13 Frühstück",
+      "nr": "13",
+      "frage": "Frühstückst du?",
+      "typ": "select",
+      "pflicht": false,
+      "abschnitt": "Essen",
+      "optionen": [
+        "Ja - immer",
+        "Meistens",
+        "Selten",
+        "Nie",
+        "Nur Kaffee"
+      ]
+    },
+    {
+      "feld": "14 Erste Mahlzeit",
+      "nr": "14",
+      "frage": "Wann isst du das erste Mal am Tag?",
+      "typ": "select",
+      "pflicht": false,
+      "abschnitt": "Essen",
+      "optionen": [
+        "vor 8 Uhr",
+        "8-10 Uhr",
+        "10-12 Uhr",
+        "12-14 Uhr",
+        "später"
+      ]
+    },
+    {
+      "feld": "15 Letzte Mahlzeit",
+      "nr": "15",
+      "frage": "Und wann das letzte Mal?",
+      "typ": "select",
+      "pflicht": false,
+      "abschnitt": "Essen",
+      "optionen": [
+        "vor 18 Uhr",
+        "18-20 Uhr",
+        "20-22 Uhr",
+        "nach 22 Uhr",
+        "unterschiedlich"
+      ]
+    },
+    {
+      "feld": "16 Normaler Essenstag",
+      "nr": "16",
+      "frage": "Beschreib mir einen ganz normalen Essenstag. Von morgens bis abends so wie er wirklich läuft - nicht wie er laufen sollte. Stichpunkte reichen. Schreib gern dazu wie viel es ungefähr war.",
+      "typ": "text",
+      "pflicht": false,
+      "abschnitt": "Essen"
+    },
+    {
+      "feld": "17 Auf dem Teller",
+      "nr": "17",
+      "frage": "Was landet bei dir regelmäßig auf dem Teller? Mehrere Antworten möglich. Milchprodukte meint auch Quark und Joghurt. Hülsenfrüchte sind Linsen Bohnen Kichererbsen.",
+      "typ": "multi_select",
+      "pflicht": false,
+      "abschnitt": "Essen",
+      "optionen": [
+        "Fleisch",
+        "Fisch",
+        "Eier",
+        "Milchprodukte und Käse",
+        "Hülsenfrüchte",
+        "Tofu oder Tempeh",
+        "Nüsse und Samen",
+        "Vollkorn und Haferflocken",
+        "Kartoffeln Reis Nudeln",
+        "Gemüse",
+        "Obst",
+        "Süßes"
+      ]
+    },
+    {
+      "feld": "18 Ernährungsprinzip",
+      "nr": "18",
+      "frage": "Ernährst du dich nach einem bestimmten Prinzip? Mehrere Antworten möglich.",
+      "typ": "multi_select",
+      "pflicht": false,
+      "abschnitt": "Essen",
+      "optionen": [
+        "Nichts Bestimmtes",
+        "Vegetarisch",
+        "Vegan",
+        "Low Carb",
+        "Intervallfasten",
+        "Glutenfrei",
+        "Laktosefrei",
+        "Etwas anderes"
+      ]
+    },
+    {
+      "feld": "19 Heißhunger",
+      "nr": "19",
+      "frage": "Wie oft hast du Heißhunger?",
+      "typ": "select",
+      "pflicht": false,
+      "abschnitt": "Trinken und Heißhunger",
+      "optionen": [
+        "Nie",
+        "Ab und zu",
+        "Mehrmals pro Woche",
+        "Fast täglich"
+      ]
+    },
+    {
+      "feld": "20 Heißhunger wann",
+      "nr": "20",
+      "frage": "Und wann typischerweise? Mehrere Antworten möglich.",
+      "typ": "multi_select",
+      "pflicht": false,
+      "abschnitt": "Trinken und Heißhunger",
+      "optionen": [
+        "Nachmittags",
+        "Abends vor dem Fernseher",
+        "Nachts",
+        "In den Tagen vor der Periode",
+        "Nach dem Sport",
+        "An stressigen Tagen",
+        "Trifft nicht zu"
+      ]
+    },
+    {
+      "feld": "21 Getränke",
+      "nr": "21",
+      "frage": "Was trinkst du normalerweise? Mehrere Antworten möglich. Softdrinks meint Cola Limonade und Ähnliches.",
+      "typ": "multi_select",
+      "pflicht": false,
+      "abschnitt": "Trinken und Heißhunger",
+      "optionen": [
+        "Wasser",
+        "Ungesüßter Tee",
+        "Kaffee",
+        "Saft oder Schorle",
+        "Softdrinks",
+        "Light- oder Zero-Getränke",
+        "Milch oder Pflanzendrink",
+        "Smoothies",
+        "Energydrinks"
+      ]
+    },
+    {
+      "feld": "22 Trinkmenge",
+      "nr": "22",
+      "frage": "Wie viel trinkst du am Tag insgesamt? Ohne Alkohol.",
+      "typ": "select",
+      "pflicht": false,
+      "abschnitt": "Trinken und Heißhunger",
+      "optionen": [
+        "unter 1 Liter",
+        "1 bis 1.5 Liter",
+        "1.5 bis 2 Liter",
+        "2 bis 3 Liter",
+        "mehr als 3 Liter"
+      ]
+    },
+    {
+      "feld": "23a Alter",
+      "nr": "23a",
+      "frage": "Wie alt bist du? Freiwillig. Ich brauche die Zahl nur für die Bedarfsrechnung.",
+      "typ": "number",
+      "pflicht": false,
+      "abschnitt": "Dein Körper"
+    },
+    {
+      "feld": "23b Größe cm",
+      "nr": "23b",
+      "frage": "Wie groß bist du in Zentimetern? Freiwillig.",
+      "typ": "number",
+      "pflicht": false,
+      "abschnitt": "Dein Körper"
+    },
+    {
+      "feld": "23c Gewicht kg",
+      "nr": "23c",
+      "frage": "Wie schwer bist du in Kilogramm? Freiwillig. Kein Bewertungsmaßstab und taucht im Plan nicht als Ziel auf - ohne Körpergewicht lässt sich der Energie- und Eiweißbedarf aber nicht rechnen.",
+      "typ": "number",
+      "pflicht": false,
+      "abschnitt": "Dein Körper"
+    },
+    {
+      "feld": "24 Verdauung",
+      "nr": "24",
+      "frage": "Wie ist deine Verdauung? Mehrere Antworten möglich.",
+      "typ": "multi_select",
+      "pflicht": false,
+      "abschnitt": "Dein Körper",
+      "optionen": [
+        "Alles unauffällig",
+        "Blähungen",
+        "Verstopfung",
+        "Durchfall",
+        "Wechselt zwischen beidem",
+        "Sodbrennen",
+        "Bauchschmerzen nach dem Essen",
+        "Ständiges Völlegefühl"
+      ]
+    },
+    {
+      "feld": "25 Körpersignale",
+      "nr": "25",
+      "frage": "Kennst du eines davon? Mehrere Antworten möglich. Signale die häufig zusammen auftreten wenn der Körper über längere Zeit zu wenig bekommt.",
+      "typ": "multi_select",
+      "pflicht": false,
+      "abschnitt": "Dein Körper",
+      "optionen": [
+        "Nichts davon",
+        "Ständig kalte Hände und Füße",
+        "Ich friere wenn anderen warm ist",
+        "Haarausfall oder dünner werdendes Haar",
+        "Brüchige Nägel",
+        "Häufige Erkältungen und Infekte",
+        "Wunden heilen langsam",
+        "Wenig bis keine Lust auf Sex",
+        "Gedrückte Stimmung ohne konkreten Anlass",
+        "Schwindel beim Aufstehen"
+      ]
+    },
+    {
+      "feld": "26 Gewichtsverlauf",
+      "nr": "26",
+      "frage": "Wie hat sich dein Gewicht im letzten Jahr verändert?",
+      "typ": "select",
+      "pflicht": false,
+      "abschnitt": "Dein Körper",
+      "optionen": [
+        "Stabil geblieben",
+        "Etwas zugenommen",
+        "Deutlich zugenommen",
+        "Etwas abgenommen",
+        "Deutlich abgenommen",
+        "Stark geschwankt"
+      ]
+    },
+    {
+      "feld": "27 Zyklusstatus",
+      "nr": "27",
+      "frage": "Wie ist dein Zyklus gerade? Der Zyklus ist einer der ehrlichsten Energiemesser die der weibliche Körper hat.",
+      "typ": "select",
+      "pflicht": false,
+      "abschnitt": "Zyklus",
+      "optionen": [
+        "Regelmäßig",
+        "Unregelmäßig",
+        "Seit mehreren Monaten ausgeblieben",
+        "Hormonelle Verhütung - schwer zu sagen",
+        "Perimenopause oder Wechseljahre",
+        "Nach den Wechseljahren",
+        "Schwanger oder stillend"
+      ]
+    },
+    {
+      "feld": "28 Hormonelle Verhütung",
+      "nr": "28",
+      "frage": "Verhütest du hormonell?",
+      "typ": "select",
+      "pflicht": false,
+      "abschnitt": "Zyklus",
+      "optionen": [
+        "Nein",
+        "Pille",
+        "Hormonspirale",
+        "Anderes hormonelles Präparat"
+      ]
+    },
+    {
+      "feld": "29 Zyklusbeschwerden",
+      "nr": "29",
+      "frage": "Hast du Beschwerden rund um deinen Zyklus? Mehrere Antworten möglich.",
+      "typ": "multi_select",
+      "pflicht": false,
+      "abschnitt": "Zyklus",
+      "optionen": [
+        "Keine",
+        "Stimmungstiefs oder Reizbarkeit vorher",
+        "Starke Schmerzen",
+        "Sehr starke Blutung",
+        "Wassereinlagerungen",
+        "Heißhunger",
+        "Migräne oder Kopfschmerzen",
+        "Extreme Müdigkeit"
+      ]
+    },
+    {
+      "feld": "30 Zyklus Details",
+      "nr": "30",
+      "frage": "Falls dein Zyklus unregelmäßig ist oder ausbleibt - seit wann? Und gab es damals eine Veränderung? Mehr Sport weniger Essen Stress Umzug Trennung.",
+      "typ": "text",
+      "pflicht": false,
+      "abschnitt": "Zyklus"
+    },
+    {
+      "feld": "31 Stress 1-10",
+      "nr": "31",
+      "frage": "Wie hoch ist dein Stresslevel gerade? 1 = entspannt ich habe Luft. 5 = viel zu tun aber es geht. 10 = ich funktioniere nur noch.",
+      "typ": "select",
+      "pflicht": false,
+      "abschnitt": "Kopf und Stress",
+      "optionen": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10"
+      ]
+    },
+    {
+      "feld": "32 Kopf",
+      "nr": "32",
+      "frage": "Wie fühlt sich dein Kopf an? Mehrere Antworten möglich.",
+      "typ": "multi_select",
+      "pflicht": false,
+      "abschnitt": "Kopf und Stress",
+      "optionen": [
+        "Klar",
+        "Wie in Watte oder Brain Fog",
+        "Vergesslich",
+        "Ich kann mich schwer konzentrieren",
+        "Schnell gereizt",
+        "Innerlich unruhig",
+        "Gedrückt"
+      ]
+    },
+    {
+      "feld": "33 Abschalten",
+      "nr": "33",
+      "frage": "Was hilft dir beim Abschalten? Freiwillig - hilft mir aber deinen Plan alltagstauglich zu machen.",
+      "typ": "text",
+      "pflicht": false,
+      "abschnitt": "Kopf und Stress"
+    },
+    {
+      "feld": "34 Diagnosen",
+      "nr": "34",
+      "frage": "Gibt es bestehende Diagnosen? Mehrere Antworten möglich. Schilddrüse meint Unterfunktion Überfunktion und Hashimoto.",
+      "typ": "multi_select",
+      "pflicht": false,
+      "abschnitt": "Gesundheit",
+      "optionen": [
+        "Keine",
+        "Schilddrüse",
+        "Diabetes oder Vorstufe",
+        "PCOS",
+        "Endometriose",
+        "Autoimmunerkrankung",
+        "Reizdarm",
+        "Eisenmangel oder Anämie",
+        "Depression oder Angststörung",
+        "Etwas anderes"
+      ]
+    },
+    {
+      "feld": "35 Medikamente",
+      "nr": "35",
+      "frage": "Nimmst du Medikamente oder andere Substanzen regelmäßig? Welche und wofür. Auch Schilddrüsenhormone Antidepressiva Schmerzmittel Schlafmittel Cannabis - alles was Schlaf Appetit oder Energie beeinflussen kann.",
+      "typ": "text",
+      "pflicht": false,
+      "abschnitt": "Gesundheit"
+    },
+    {
+      "feld": "36 Nahrungsergänzung",
+      "nr": "36",
+      "frage": "Nimmst du Nahrungsergänzung? Mehrere Antworten möglich.",
+      "typ": "multi_select",
+      "pflicht": false,
+      "abschnitt": "Gesundheit",
+      "optionen": [
+        "Keine",
+        "Vitamin D",
+        "Eisen",
+        "Magnesium",
+        "Vitamin B12",
+        "Omega-3",
+        "Proteinpulver",
+        "Multivitamin",
+        "Etwas anderes"
+      ]
+    },
+    {
+      "feld": "37 Behandlungen 24 Monate",
+      "nr": "37",
+      "frage": "Gab es in den letzten 24 Monaten eine Behandlung die deine Blutwerte beeinflusst haben könnte? Solche Dinge verschieben Laborwerte über Monate - ohne sie lese ich deinen Befund falsch.",
+      "typ": "multi_select",
+      "pflicht": false,
+      "abschnitt": "Gesundheit",
+      "optionen": [
+        "Nein - nichts davon",
+        "Eiseninfusion",
+        "Bluttransfusion",
+        "Blutspende",
+        "Cortison-Behandlung",
+        "Längere Antibiotika-Behandlung",
+        "Operation oder Krankenhausaufenthalt",
+        "Schwangerschaft oder Geburt",
+        "Stillzeit",
+        "Hochdosierte Kur mit Eisen Vitamin D oder Biotin",
+        "Etwas anderes"
+      ]
+    },
+    {
+      "feld": "38 Behandlung Details",
+      "nr": "38",
+      "frage": "Wenn ja - was war es und wann ungefähr? Monat und Jahr reichen.",
+      "typ": "text",
+      "pflicht": false,
+      "abschnitt": "Gesundheit"
+    },
+    {
+      "feld": "39 Letzte Blutabnahme",
+      "nr": "39",
+      "frage": "Wann war deine letzte Blutabnahme?",
+      "typ": "select",
+      "pflicht": false,
+      "abschnitt": "Gesundheit",
+      "optionen": [
+        "In den letzten 3 Monaten",
+        "vor 3-6 Monaten",
+        "vor 6-12 Monaten",
+        "vor über einem Jahr",
+        "Weiß ich nicht mehr"
+      ]
+    },
+    {
+      "feld": "40 Befund vorhanden",
+      "nr": "40",
+      "frage": "Hast du den Befund noch? Auch ältere sind wertvoll - daran sehe ich Verläufe.",
+      "typ": "select",
+      "pflicht": false,
+      "abschnitt": "Gesundheit",
+      "optionen": [
+        "Ja - ich schicke ihn dir",
+        "Nein - aber ich frage in der Praxis danach",
+        "Nein und ich komme nicht dran"
+      ]
+    },
+    {
+      "feld": "41 Sonstiges",
+      "nr": "41",
+      "frage": "Gibt es sonst etwas das ich wissen sollte? Freiwillig - alles was oben nicht gepasst hat.",
+      "typ": "text",
+      "pflicht": false,
+      "abschnitt": "Zum Schluss"
+    }
+  ]
+}
