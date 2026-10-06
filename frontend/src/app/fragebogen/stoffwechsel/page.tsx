@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import Fragebogen from './Fragebogen'
-import { marke, CTA } from '../content'
+import { marke, CTA } from '../../content'
 
 /* Unterseite /fragebogen — Stoffwechseltyp-Fragebogen.
    Bewusst NICHT in der Navigation und NICHT bei Google: die Seite wird

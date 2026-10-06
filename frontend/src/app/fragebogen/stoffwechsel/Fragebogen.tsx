@@ -226,7 +226,7 @@ export default function Fragebogen() {
     }
     setSendet(true)
     try {
-      const res = await fetch('/api/fragebogen', {
+      const res = await fetch('/api/fragebogen/stoffwechsel', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ name: vorname.trim(), einverstaendnis: true, antworten }),
