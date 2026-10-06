@@ -23,6 +23,10 @@ if (!TOKEN) {
 }
 
 const BOEGEN = ['energie', 'sport']
+/* In der Konfiguration heisst ein Freitextfeld "text", die Notion-API nennt
+   dasselbe "rich_text". Gleicher Typ, anderer Name. */
+const NOTION_TYP = { text: 'rich_text' }
+const alsNotion = (t) => NOTION_TYP[t] ?? t
 const SYSTEMFELDER = ['Dein Vorname', 'Nachname', 'E-Mail', 'Kundin', 'Ausgewertet', 'Eingegangen']
 
 let fehler = 0
@@ -44,9 +48,9 @@ for (const id of BOEGEN) {
   for (const f of cfg.fragen) {
     const p = props[f.feld]
     if (!p) { melde(`Feld fehlt in Notion: "${f.feld}"`); continue }
-    if (p.type !== f.typ) { melde(`"${f.feld}": Typ ${f.typ} in Konfig, ${p.type} in Notion`); continue }
+    if (p.type !== alsNotion(f.typ)) { melde(`"${f.feld}": Typ ${f.typ} in Konfig, ${p.type} in Notion`); continue }
     if (f.optionen) {
-      const inNotion = (p[f.typ]?.options ?? []).map((o) => o.name)
+      const inNotion = (p[alsNotion(f.typ)]?.options ?? []).map((o) => o.name)
       for (const o of f.optionen)
         if (!inNotion.includes(o)) melde(`"${f.feld}": Option "${o}" gibt es in Notion nicht`)
       for (const o of inNotion)
