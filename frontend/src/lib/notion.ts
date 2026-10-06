@@ -56,3 +56,56 @@ export async function legeAn(
   const seite = await res.json()
   return { ok: true, url: seite.url as string }
 }
+
+
+/**
+ * Legt eine neue Kund*in im CRM an.
+ * Status "Anfrage" und eine Notiz, damit automatisch entstandene Eintraege
+ * sofort als solche erkennbar sind. Paketbuchung bleibt leer — die setzt
+ * Angela, wenn jemand wirklich bucht.
+ */
+export async function legeKundinAn(
+  token: string,
+  opts: { name: string; email: string; bogen: string },
+): Promise<string | null> {
+  const heute = new Date().toLocaleDateString('de-DE', { timeZone: 'Europe/Berlin' })
+  const res = await fetch('https://api.notion.com/v1/pages', {
+    method: 'POST',
+    headers: kopf(token),
+    body: JSON.stringify({
+      parent: { database_id: CRM },
+      properties: {
+        Name: { title: [{ text: { content: opts.name } }] },
+        Email: { email: opts.email },
+        Status: { select: { name: 'Anfrage' } },
+        Notizen: {
+          rich_text: [{
+            text: {
+              content:
+                `Automatisch angelegt am ${heute} über den Online-Fragebogen „${opts.bogen}". ` +
+                `Bitte prüfen und Paketbuchung ergänzen.`,
+            },
+          }],
+        },
+      },
+    }),
+  })
+  if (!res.ok) {
+    let code = ''
+    try { code = (await res.json())?.code ?? '' } catch { /* egal */ }
+    console.error('[notion] Kundin anlegen fehlgeschlagen:', res.status, code)
+    return null
+  }
+  return (await res.json()).id as string
+}
+
+/** Sucht die Kund*in, legt sie an, wenn es sie noch nicht gibt. */
+export async function findeOderLegeAn(
+  token: string,
+  opts: { name: string; email: string; bogen: string },
+): Promise<{ id: string | null; neu: boolean }> {
+  const vorhanden = await findeKundin(token, opts.email)
+  if (vorhanden) return { id: vorhanden, neu: false }
+  const id = await legeKundinAn(token, opts)
+  return { id, neu: true }
+}

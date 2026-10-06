@@ -32,13 +32,16 @@ export async function meldeEingang(opts: {
   name: string
   bogen: string
   notionUrl: string
-  kundinGefunden: boolean
+  kundin: 'vorhanden' | 'neu' | 'fehlt'
 }) {
   const t = hole()
   if (!t) { console.error('[mail] SMTP nicht eingerichtet'); return }
-  const warnung = opts.kundinGefunden
-    ? ''
-    : '\n\nACHTUNG: Zu dieser E-Mail gibt es keinen Eintrag im CRM. Die Verknüpfung musst du von Hand setzen.'
+  const warnung =
+    opts.kundin === 'vorhanden'
+      ? ''
+      : opts.kundin === 'neu'
+        ? '\n\nNEU IM CRM: Zu dieser E-Mail gab es noch keinen Eintrag. Ich habe eine Kund*in mit Status „Anfrage" angelegt und verknüpft. Bitte prüf den Eintrag und ergänze die Paketbuchung.'
+        : '\n\nACHTUNG: Der CRM-Eintrag konnte weder gefunden noch angelegt werden. Die Verknüpfung musst du von Hand setzen.'
   try {
     await t.sendMail({
       from: ABSENDER(),

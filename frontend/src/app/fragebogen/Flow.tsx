@@ -51,6 +51,22 @@ type Stand = {
 
 const LEER: Stand = { vorname: '', nachname: '', email: '', einverstanden: false, antworten: {}, schritt: 0 }
 
+/* Wer gerade ausfuellt — bogenuebergreifend. Damit fragt der zweite Bogen der
+   Kette nicht noch einmal nach Name und E-Mail. Wird am Ende der Kette
+   geloescht. */
+const PERSON = 'sh-fragebogen-person'
+type Person = { vorname: string; nachname: string; email: string; einverstanden: boolean }
+
+function lesePerson(): Person | null {
+  try {
+    const p = JSON.parse(localStorage.getItem(PERSON) || 'null')
+    return p?.vorname && p?.email && p?.einverstanden ? p : null
+  } catch { return null }
+}
+function merkePerson(p: Person) {
+  try { localStorage.setItem(PERSON, JSON.stringify(p)) } catch { /* egal */ }
+}
+
 /* Die Notion-Feldbeschreibung enthaelt oft Frage + Hinweis in einem.
    Alles bis zum ersten Fragezeichen ist die Frage, der Rest der Hilfstext. */
 function teile(text: string): [string, string] {
@@ -82,10 +98,19 @@ export default function Flow({ bogen }: { bogen: Bogen }) {
   useEffect(() => {
     try {
       const s = JSON.parse(localStorage.getItem(SPEICHER) || 'null')
+      const person = lesePerson()
       if (s) {
-        setStand({ ...LEER, ...s })
-        // Nie in den Abschluss-Schritt zurueckspringen, der gilt nur nach dem Absenden
+        // Eigener Zwischenstand hat Vorrang, fehlt der Name, kommt er aus dem
+        // gemeinsamen Speicher
+        const zusammen = { ...LEER, ...s }
+        if (!zusammen.vorname && person) Object.assign(zusammen, person)
+        setStand(zusammen)
         if (typeof s.schritt === 'number') setSchritt(Math.min(s.schritt, bogen.abschnitte.length))
+        else if (person) setSchritt(1)
+      } else if (person) {
+        // Zweiter Bogen der Kette: Person ist bekannt, Start-Schritt entfaellt
+        setStand({ ...LEER, ...person })
+        setSchritt(1)
       }
     } catch { /* privates Fenster */ }
     setGeladen(true)
@@ -118,6 +143,12 @@ export default function Flow({ bogen }: { bogen: Bogen }) {
       if (!stand.vorname.trim() || !stand.nachname.trim()) return setHinweis('Bitte trag Vor- und Nachnamen ein.')
       if (!mailOk(stand.email)) return setHinweis('Bitte prüf deine E-Mail-Adresse.')
       if (!stand.einverstanden) return setHinweis('Ohne dein Einverständnis darf ich die Antworten nicht speichern.')
+      merkePerson({
+        vorname: stand.vorname.trim(),
+        nachname: stand.nachname.trim(),
+        email: stand.email.trim(),
+        einverstanden: true,
+      })
     }
     gehZu(schritt + 1)
   }
@@ -151,7 +182,11 @@ export default function Flow({ bogen }: { bogen: Bogen }) {
       })
       const data = await res.json().catch(() => ({}))
       if (res.ok && data.ok) {
-        try { localStorage.removeItem(SPEICHER) } catch { /* egal */ }
+        try {
+          localStorage.removeItem(SPEICHER)
+          // Am Ende der Kette auch Name und E-Mail vergessen
+          if (!bogen.naechster) localStorage.removeItem(PERSON)
+        } catch { /* egal */ }
         setSchritt(letzterAbschnitt + 1)
         window.scrollTo({ top: 0, behavior: 'instant' })
       } else {
@@ -287,7 +322,14 @@ export default function Flow({ bogen }: { bogen: Bogen }) {
         <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-ink/10">
           <div className="h-full rounded-full bg-punch transition-all" style={{ width: `${anteil}%` }} />
         </div>
-        <p className="mt-2 text-xs text-muted">{beantwortet} von {bogen.fragen.length} Fragen beantwortet</p>
+        <p className="mt-2 flex flex-wrap items-center gap-x-2 text-xs text-muted">
+          <span>{beantwortet} von {bogen.fragen.length} Fragen beantwortet</span>
+          <span aria-hidden>·</span>
+          <span>{stand.vorname} {stand.nachname}</span>
+          <button type="button" onClick={() => gehZu(0)} className="underline underline-offset-2 transition hover:text-berry">
+            ändern
+          </button>
+        </p>
       </div>
 
       <div className="mt-6 grid gap-8">

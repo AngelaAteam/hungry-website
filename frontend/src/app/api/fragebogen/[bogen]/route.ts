@@ -16,7 +16,7 @@
  */
 
 import { NextResponse } from 'next/server'
-import { findeKundin, legeAn } from '@/lib/notion'
+import { findeOderLegeAn, legeAn } from '@/lib/notion'
 import { meldeEingang, bestaetige, meldeFehler } from '@/lib/mail'
 import energie from '../../../fragebogen/config/energie.json'
 import sport from '../../../fragebogen/config/sport.json'
@@ -114,13 +114,20 @@ export async function POST(req: Request, ctx: { params: Promise<{ bogen: string 
     }
   }
 
-  // 4. Kund*in im CRM suchen — fehlt sie, wird trotzdem gespeichert
+  // 4. Kund*in im CRM suchen — und anlegen, wenn es sie noch nicht gibt
+  //    (Entscheidung Angela 06.10., abends: Antworten sollen IMMER an einer
+  //     Kund*in haengen, damit nichts unverknuepft liegen bleibt)
+  const name = `${vorname} ${nachname}`
   let kundin: string | null = null
-  try { kundin = await findeKundin(token, email) } catch { /* nicht kritisch */ }
+  let kundinNeu = false
+  try {
+    const k = await findeOderLegeAn(token, { name, email, bogen: bogen.titel })
+    kundin = k.id
+    kundinNeu = k.neu
+  } catch { /* nicht kritisch — der Eintrag wird trotzdem gespeichert */ }
   if (kundin) properties.Kundin = { relation: [{ id: kundin }] }
 
   // 5. Anlegen
-  const name = `${vorname} ${nachname}`
   const res = await legeAn(token, bogen.notionDatenbank, properties)
   if (!res.ok) {
     await meldeFehler({ name, bogen: bogen.titel, grund: `Notion antwortete mit Status ${res.status}` })
@@ -132,7 +139,7 @@ export async function POST(req: Request, ctx: { params: Promise<{ bogen: string 
 
   // 6. Mails — duerfen den Erfolg nicht gefaehrden
   await Promise.allSettled([
-    meldeEingang({ name, bogen: bogen.titel, notionUrl: res.url, kundinGefunden: !!kundin }),
+    meldeEingang({ name, bogen: bogen.titel, notionUrl: res.url, kundin: kundin ? (kundinNeu ? 'neu' : 'vorhanden') : 'fehlt' }),
     bestaetige({ an: email, vorname, bogen: bogen.titel, weiterer: bogen.naechster?.titel, abschluss: bogen.abschlussText }),
   ])
 
