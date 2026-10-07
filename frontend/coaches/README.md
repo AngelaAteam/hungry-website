@@ -14,6 +14,16 @@ Eine Datei pro Coach: `coaches/<slug>.json`. Ein neuer Coach heißt: Datei kopie
 | `ablage.adapter` | Wohin der Report geht. Heute nur `test` (lokaler Ordner). | `"test"` |
 | `einwilligungstext` | Einwilligung im Namen des Coaches | — |
 
+## Neuen Coach einrichten
+
+1. `coaches/pilot.json` kopieren, umbenennen in `<slug>.json`, Werte ändern.
+2. Logo nach `public/coaches/<slug>/` legen.
+3. Schriften einmalig herunterladen (danach lädt die Seite sie vom eigenen Server, nicht von Google):
+   ```bash
+   npm run coach:schriften -- <slug>
+   ```
+4. Prüfen (siehe unten), dann ist der Bogen erreichbar unter `/c/<slug>/energie`.
+
 ## Prüfen
 
 ```bash
@@ -21,5 +31,11 @@ npm run schritt -- 1 lea-mueller
 ```
 
 Zeigt die geprüfte Konfiguration oder sagt genau, welches Feld nicht stimmt. Ohne Namen werden alle Coaches geprüft.
+
+```bash
+npm run schritt -- 2 <slug> energie
+```
+
+Zeigt, was die Seite `/c/<slug>/energie` anzeigen wird: Branding, Einwilligung, Folgebogen.
 
 Warnungen (⚠) blockieren nicht, sollten aber vor echten Kund*innen weg sein: zu helle Akzentfarbe, Platzhalter im Einwilligungstext.

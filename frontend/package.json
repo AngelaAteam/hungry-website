@@ -8,7 +8,8 @@
     "start": "next start",
     "lint": "eslint",
     "schritt": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/schritt.ts",
-    "test": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test \"src/pilot/**/*.test.ts\""
+    "test": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test \"src/pilot/**/*.test.ts\"",
+    "coach:schriften": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/coach-schriften.ts"
   },
   "dependencies": {
     "next": "16.2.9",

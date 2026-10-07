@@ -57,16 +57,15 @@ const LEER: Stand = { vorname: '', nachname: '', email: '', einverstanden: false
 /* Wer gerade ausfuellt — bogenuebergreifend. Damit fragt der zweite Bogen der
    Kette nicht noch einmal nach Name und E-Mail. Wird am Ende der Kette
    geloescht. */
-const PERSON = 'sh-fragebogen-person'
 type Person = { vorname: string; nachname: string; email: string; einverstanden: boolean }
 
-function lesePerson(): Person | null {
+function lesePerson(PERSON: string): Person | null {
   try {
     const p = JSON.parse(localStorage.getItem(PERSON) || 'null')
     return p?.vorname && p?.email && p?.einverstanden ? p : null
   } catch { return null }
 }
-function merkePerson(p: Person) {
+function merkePerson(PERSON: string, p: Person) {
   try { localStorage.setItem(PERSON, JSON.stringify(p)) } catch { /* egal */ }
 }
 
@@ -83,8 +82,24 @@ const istSkala = (o?: string[]) => !!o && o.length >= 5 && o.every((x) => /^\d+$
 
 const mailOk = (v: string) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim())
 
-export default function Flow({ bogen }: { bogen: Bogen }) {
-  const SPEICHER = `sh-fragebogen-${bogen.id}`
+/* Optionale Einstellungen fuer Coach-Seiten (/c/<slug>/<bogen>).
+   Ohne Angabe verhaelt sich der Flow genau wie auf /fragebogen/... */
+type Einstellungen = {
+  api?: string             // wohin abgeschickt wird
+  basisPfad?: string       // Pfad fuer den Folgebogen der Kette
+  speicherPraefix?: string // Name des Zwischenstands im Browser
+  startseite?: string | null // Knopf am Ende; null = kein Knopf
+}
+
+export default function Flow({
+  bogen,
+  api = `/api/fragebogen/${bogen.id}`,
+  basisPfad = '/fragebogen',
+  speicherPraefix = 'sh-fragebogen',
+  startseite = '/',
+}: { bogen: Bogen } & Einstellungen) {
+  const SPEICHER = `${speicherPraefix}-${bogen.id}`
+  const PERSON = `${speicherPraefix}-person`
   const [stand, setStand] = useState<Stand>(LEER)
   const [schritt, setSchritt] = useState(0) // 0 = Start, 1..n = Abschnitte, n+1 = Abschluss
   const [geladen, setGeladen] = useState(false)
@@ -101,7 +116,7 @@ export default function Flow({ bogen }: { bogen: Bogen }) {
   useEffect(() => {
     try {
       const s = JSON.parse(localStorage.getItem(SPEICHER) || 'null')
-      const person = lesePerson()
+      const person = lesePerson(PERSON)
       if (s) {
         // Eigener Zwischenstand hat Vorrang, fehlt der Name, kommt er aus dem
         // gemeinsamen Speicher
@@ -117,7 +132,7 @@ export default function Flow({ bogen }: { bogen: Bogen }) {
       }
     } catch { /* privates Fenster */ }
     setGeladen(true)
-  }, [SPEICHER])
+  }, [SPEICHER, PERSON])
 
   function merke(neu: Stand) {
     setStand(neu)
@@ -146,7 +161,7 @@ export default function Flow({ bogen }: { bogen: Bogen }) {
       if (!stand.vorname.trim() || !stand.nachname.trim()) return setHinweis('Bitte trag Vor- und Nachnamen ein.')
       if (!mailOk(stand.email)) return setHinweis('Bitte prüf deine E-Mail-Adresse.')
       if (!stand.einverstanden) return setHinweis('Ohne dein Einverständnis darf ich die Antworten nicht speichern.')
-      merkePerson({
+      merkePerson(PERSON, {
         vorname: stand.vorname.trim(),
         nachname: stand.nachname.trim(),
         email: stand.email.trim(),
@@ -171,7 +186,7 @@ export default function Flow({ bogen }: { bogen: Bogen }) {
     setFehler('')
     setSendet(true)
     try {
-      const res = await fetch(`/api/fragebogen/${bogen.id}`, {
+      const res = await fetch(api, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -221,7 +236,7 @@ export default function Flow({ bogen }: { bogen: Bogen }) {
             <>
               <p className="measure mt-5 leading-relaxed text-ink">{bogen.naechster.hinweis}</p>
               <a
-                href={`/fragebogen/${bogen.naechster.id}`}
+                href={`${basisPfad}/${bogen.naechster.id}`}
                 className="mt-7 inline-block rounded-full bg-punch px-7 py-3.5 text-sm font-semibold text-ink transition hover:brightness-105"
               >
                 Weiter zu {bogen.naechster.titel} →
@@ -230,9 +245,9 @@ export default function Flow({ bogen }: { bogen: Bogen }) {
                 Du kannst auch später weitermachen — der Link funktioniert weiterhin.
               </p>
             </>
-          ) : (
+          ) : startseite && (
             <a
-              href="/"
+              href={startseite}
               className="mt-8 inline-block rounded-full bg-punch px-7 py-3.5 text-sm font-semibold text-ink transition hover:brightness-105"
             >
               Zur Startseite
