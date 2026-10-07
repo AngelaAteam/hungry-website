@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 40" role="img" aria-label="Pilot-Coach">
+  <circle cx="20" cy="20" r="16" fill="#2F6F62"/>
+  <path d="M13 21l5 5 10-12" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="44" y="27" font-family="Georgia, serif" font-size="20" fill="#1B1B1B">Pilot-Coach</text>
+</svg>

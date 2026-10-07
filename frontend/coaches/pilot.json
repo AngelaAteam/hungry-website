@@ -1,0 +1,16 @@
+{
+  "slug": "pilot",
+  "name": "Pilot-Coach",
+  "logo": "/coaches/pilot/logo.svg",
+  "schrift": {
+    "ueberschrift": "DM Serif Display",
+    "text": "Inter"
+  },
+  "akzentfarbe": "#2F6F62",
+  "boegen": ["energie"],
+  "paket": "Pilot",
+  "ablage": {
+    "adapter": "test"
+  },
+  "einwilligungstext": "PLATZHALTER — Ich willige ein, dass Pilot-Coach meine Antworten einschließlich Gesundheitsangaben verarbeitet, um mein Coaching vorzubereiten. Der endgültige Text folgt nach der juristischen Prüfung."
+}

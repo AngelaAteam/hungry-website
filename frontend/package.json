@@ -6,7 +6,9 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "schritt": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/schritt.ts",
+    "test": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test \"src/pilot/**/*.test.ts\""
   },
   "dependencies": {
     "next": "16.2.9",
