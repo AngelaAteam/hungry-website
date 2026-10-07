@@ -18,6 +18,8 @@
 import { NextResponse } from 'next/server'
 import { findeOderLegeAn, legeAn } from '@/lib/notion'
 import { meldeEingang, bestaetige, meldeFehler } from '@/lib/mail'
+import { uebernehmeInsCrm } from '@/lib/crm'
+import { legeKalorienrechnerAn } from '@/lib/kalorienrechner'
 import energie from '../../../fragebogen/config/energie.json'
 import sport from '../../../fragebogen/config/sport.json'
 
@@ -137,9 +139,29 @@ export async function POST(req: Request, ctx: { params: Promise<{ bogen: string 
     )
   }
 
+  // 5b. Grunddaten ins CRM und Kalorienrechner anlegen.
+  //     Beides darf den Erfolg nicht gefaehrden: der Fragebogen ist schon
+  //     gespeichert, hier geht es nur noch um Komfort fuer Angela.
+  const nachrichten: string[] = []
+  if (kundin) {
+    try {
+      const u = await uebernehmeInsCrm(token, kundin, antworten, true)
+      if (u.offen.length) nachrichten.push(`Nicht ins CRM übernommen: ${u.offen.join(', ')} — bitte selbst setzen.`)
+    } catch { nachrichten.push('Übernahme ins CRM fehlgeschlagen — bitte Grunddaten selbst eintragen.') }
+
+    if (id === 'energie') {
+      try {
+        const k = await legeKalorienrechnerAn(token, { kundinId: kundin, name, antworten })
+        if (k.status === 'kein-geschlecht') nachrichten.push('Kalorienrechner nicht angelegt, Geschlecht fehlt.')
+        else if (k.status === 'fehler') nachrichten.push('Kalorienrechner konnte nicht angelegt werden.')
+        else if (k.status === 'angelegt') nachrichten.push(`Kalorienrechner angelegt: ${k.url}`)
+      } catch { nachrichten.push('Kalorienrechner konnte nicht angelegt werden.') }
+    }
+  }
+
   // 6. Mails — duerfen den Erfolg nicht gefaehrden
   await Promise.allSettled([
-    meldeEingang({ name, bogen: bogen.titel, notionUrl: res.url, kundin: kundin ? (kundinNeu ? 'neu' : 'vorhanden') : 'fehlt' }),
+    meldeEingang({ name, bogen: bogen.titel, notionUrl: res.url, kundin: kundin ? (kundinNeu ? 'neu' : 'vorhanden') : 'fehlt', nachrichten }),
     bestaetige({ an: email, vorname, bogen: bogen.titel, weiterer: bogen.naechster?.titel, abschluss: bogen.abschlussText }),
   ])
 

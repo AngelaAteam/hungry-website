@@ -33,6 +33,9 @@ export async function meldeEingang(opts: {
   bogen: string
   notionUrl: string
   kundin: 'vorhanden' | 'neu' | 'fehlt'
+  /* Kurze Hinweise zu CRM-Uebernahme und Kalorienrechner.
+     Enthalten nur Feldnamen und Links, niemals Antwortwerte. */
+  nachrichten?: string[]
 }) {
   const t = hole()
   if (!t) { console.error('[mail] SMTP nicht eingerichtet'); return }
@@ -52,6 +55,7 @@ export async function meldeEingang(opts: {
         `Eingegangen: ${new Date().toLocaleString('de-DE', { timeZone: 'Europe/Berlin' })}\n` +
         `Eintrag ansehen: ${opts.notionUrl}` +
         warnung +
+        (opts.nachrichten?.length ? '\n\n' + opts.nachrichten.map((n) => '• ' + n).join('\n') : '') +
         `\n\nDie Antworten stehen nur in Notion, nicht in dieser Mail.`,
     })
   } catch (e) {
