@@ -13,11 +13,23 @@
     "Essen",
     "Trinken und Heißhunger",
     "Dein Körper",
+    "Essen und Körpergefühl",
     "Zyklus",
     "Kopf und Stress",
     "Gesundheit",
     "Zum Schluss"
   ],
+  "abschnittHinweise": {
+    "Essen und Körpergefühl": "Die nächsten Fragen sind ein kurzes, international übliches Screening (SCOFF). Sie klingen direkt — das sind sie auch. Sie helfen mir einzuschätzen, ob ein Plan mit Zahlen und Tracking für dich gerade das Richtige ist oder eher nicht. Es gibt keine falschen Antworten, und du musst keine davon beantworten.",
+    "Zyklus": "Falls das für dich nicht zutrifft, überspring den Abschnitt einfach.",
+    "Gesundheit": "Ich bin keine Ärztin. Diese Angaben helfen mir nur einzuschätzen, was im Plan Rücksicht braucht und wann ich dich an eine Fachstelle verweise."
+  },
+  "naechster": {
+    "id": "sport",
+    "titel": "Sport & Training",
+    "hinweis": "Noch ein zweiter, kürzerer Teil: 20 Fragen zu Sport, Alltagsbewegung und was dir zur Verfügung steht. Etwa 5 Minuten."
+  },
+  "abschlussText": "Vielen Dank für deine Antworten – ich freue mich, diese mit dir in unserem Call zu besprechen. In dem Termin legen wir dann deinen persönlichen Fahrplan fest.",
   "fragen": [
     {
       "feld": "01 Energieverlauf",
@@ -391,6 +403,19 @@
       "abschnitt": "Dein Körper"
     },
     {
+      "feld": "23d Geschlecht",
+      "nr": "23d",
+      "frage": "Welches Geschlecht sollen Bedarfsrechnung und Laborreferenzwerte zugrunde legen? Die Formeln unterscheiden sich deutlich.",
+      "typ": "select",
+      "pflicht": false,
+      "abschnitt": "Dein Körper",
+      "optionen": [
+        "weiblich",
+        "männlich",
+        "keine Angabe"
+      ]
+    },
+    {
       "feld": "24 Verdauung",
       "nr": "24",
       "frage": "Wie ist deine Verdauung? Mehrere Antworten möglich.",
@@ -442,6 +467,80 @@
         "Etwas abgenommen",
         "Deutlich abgenommen",
         "Stark geschwankt"
+      ]
+    },
+    {
+      "feld": "26a Erbrechen",
+      "nr": "26a",
+      "frage": "Übergibst du dich, wenn du dich unangenehm voll fühlst?",
+      "typ": "select",
+      "pflicht": false,
+      "abschnitt": "Essen und Körpergefühl",
+      "optionen": [
+        "Ja",
+        "Nein"
+      ]
+    },
+    {
+      "feld": "26b Kontrolle",
+      "nr": "26b",
+      "frage": "Machst du dir Sorgen, weil du manchmal nicht mit dem Essen aufhören kannst?",
+      "typ": "select",
+      "pflicht": false,
+      "abschnitt": "Essen und Körpergefühl",
+      "optionen": [
+        "Ja",
+        "Nein"
+      ]
+    },
+    {
+      "feld": "26c Gewichtsverlust",
+      "nr": "26c",
+      "frage": "Hast du in letzter Zeit mehr als 6 kg in 3 Monaten abgenommen?",
+      "typ": "select",
+      "pflicht": false,
+      "abschnitt": "Essen und Körpergefühl",
+      "optionen": [
+        "Ja",
+        "Nein"
+      ]
+    },
+    {
+      "feld": "26d Körperbild",
+      "nr": "26d",
+      "frage": "Findest du dich zu dick während andere dich zu dünn finden?",
+      "typ": "select",
+      "pflicht": false,
+      "abschnitt": "Essen und Körpergefühl",
+      "optionen": [
+        "Ja",
+        "Nein"
+      ]
+    },
+    {
+      "feld": "26e Essen beeinflusst",
+      "nr": "26e",
+      "frage": "Würdest du sagen dass Essen dein Leben sehr beeinflusst?",
+      "typ": "select",
+      "pflicht": false,
+      "abschnitt": "Essen und Körpergefühl",
+      "optionen": [
+        "Ja",
+        "Nein"
+      ]
+    },
+    {
+      "feld": "26f Essstörung",
+      "nr": "26f",
+      "frage": "Hattest du schon einmal eine Essstörung?",
+      "typ": "select",
+      "pflicht": false,
+      "abschnitt": "Essen und Körpergefühl",
+      "optionen": [
+        "Nein",
+        "Ja – früher und inzwischen stabil",
+        "Ja – aktuell",
+        "Möchte ich nicht beantworten"
       ]
     },
     {
@@ -658,11 +757,5 @@
       "pflicht": false,
       "abschnitt": "Zum Schluss"
     }
-  ],
-  "naechster": {
-    "id": "sport",
-    "titel": "Sport & Training",
-    "hinweis": "Noch ein zweiter, kürzerer Teil: 20 Fragen zu Sport, Alltagsbewegung und was dir zur Verfügung steht. Etwa 5 Minuten."
-  },
-  "abschlussText": "Vielen Dank für deine Antworten – ich freue mich, diese mit dir in unserem Call zu besprechen. In dem Termin legen wir dann deinen persönlichen Fahrplan fest."
+  ]
 }

@@ -31,6 +31,9 @@ export type Bogen = {
   einverstaendnisFeld: string
   einverstaendnisText: string
   abschnitte: string[]
+  /* Optionaler Vorspann je Abschnitt — fuer heikle Themen wie das
+     Essstoerungs-Screening, damit klar ist, warum gefragt wird. */
+  abschnittHinweise?: Record<string, string>
   fragen: Frage[]
   /* Optional: direkt im Anschluss auszufuellender zweiter Bogen.
      Damit reicht EIN Link an die Kundin statt zwei. */
@@ -331,6 +334,12 @@ export default function Flow({ bogen }: { bogen: Bogen }) {
           </button>
         </p>
       </div>
+
+      {bogen.abschnittHinweise?.[abschnitt] && (
+        <p className="measure mt-6 rounded-2xl border-l-4 border-punch bg-brand-soft p-4 text-sm leading-relaxed text-ink">
+          {bogen.abschnittHinweise[abschnitt]}
+        </p>
+      )}
 
       <div className="mt-6 grid gap-8">
         {fragen.map((f) => {
