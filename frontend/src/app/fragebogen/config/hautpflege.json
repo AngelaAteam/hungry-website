@@ -3,12 +3,14 @@
   "titel": "Hautpflege",
   "untertitel": "Grundlage für ein einfaches, alltagstaugliches Pflegeprogramm. Dauert etwa 15 Minuten. Es gibt keine falschen Antworten – je ehrlicher, desto besser passt der Plan hinterher.",
   "notionDatenbank": "1e1e9168-8a98-4981-a483-7caeb17e65fd",
-  "einverstaendnisFeld": "40 Einverständnis",
+  "einverstaendnisFeld": "50 Einverständnis",
   "einverstaendnisText": "Ich speichere deine Antworten in meinem privaten Notion-Bereich und verwende sie ausschließlich für deinen Pflegeplan. Keine Weitergabe an Dritte. Löschung jederzeit auf Wunsch.",
+  "geschlechtFeld": "01 Geschlecht",
   "abschnitte": [
+    "Über dich",
     "Wie sich die Haut anfühlt",
     "Was dich stört",
-    "Rasur",
+    "Rasur, Make-up und Haarentfernung",
     "Deine Routine",
     "Sonne",
     "Gesundheit",
@@ -17,7 +19,7 @@
     "Ziel"
   ],
   "abschnittHinweise": {
-    "Rasur": "Falls du dich nicht rasierst, überspring den Abschnitt einfach.",
+    "Über dich": "Ein paar Fragen gelten nur für Frauen oder nur für Männer, zum Beispiel zu Bart, Make-up oder Zyklus. Je nach deiner Antwort blende ich sie aus. Bei „divers / keine Angabe“ siehst du alle – beantworte einfach, was passt.",
     "Deine Routine": "Ehrlich, nicht wie es sein sollte.",
     "Gesundheit": "Ich bin keine Ärztin. Diese Angaben helfen mir nur einzuschätzen, was im Plan Rücksicht braucht und wann ich dich an eine Fachstelle verweise."
   },
@@ -28,8 +30,29 @@
   ],
   "fragen": [
     {
-      "feld": "01 Hautgefühl nach Waschen",
+      "feld": "01 Geschlecht",
       "nr": "01",
+      "frage": "Welches Geschlecht hast du?",
+      "typ": "select",
+      "pflicht": false,
+      "abschnitt": "Über dich",
+      "optionen": [
+        "weiblich",
+        "männlich",
+        "divers / keine Angabe"
+      ]
+    },
+    {
+      "feld": "02 Alter",
+      "nr": "02",
+      "frage": "Wie alt bist du?",
+      "typ": "number",
+      "pflicht": false,
+      "abschnitt": "Über dich"
+    },
+    {
+      "feld": "03 Hautgefühl nach Waschen",
+      "nr": "03",
       "frage": "Wie fühlt sich dein Gesicht 20–30 Minuten nach dem Waschen an – ohne Creme? Das ist der beste Einzeltest für deinen Hauttyp. Mach ihn am besten einmal, bevor du weiter ausfüllst.",
       "typ": "select",
       "pflicht": false,
@@ -42,8 +65,8 @@
       ]
     },
     {
-      "feld": "02 Glanzstellen",
-      "nr": "02",
+      "feld": "04 Glanzstellen",
+      "nr": "04",
       "frage": "Wo glänzt deine Haut im Lauf des Tages?",
       "typ": "multi_select",
       "pflicht": false,
@@ -58,9 +81,9 @@
       ]
     },
     {
-      "feld": "03 Reaktionen",
-      "nr": "03",
-      "frage": "Reagiert deine Haut schnell mit Brennen, Jucken oder Rötung? Zum Beispiel auf Aftershave, Duschgel, Kälte oder Wolle.",
+      "feld": "05 Reaktionen",
+      "nr": "05",
+      "frage": "Reagiert deine Haut schnell mit Brennen, Jucken oder Rötung? Zum Beispiel auf Aftershave, Parfum, Duschgel, Make-up, Kälte oder Wolle.",
       "typ": "select",
       "pflicht": false,
       "abschnitt": "Wie sich die Haut anfühlt",
@@ -71,16 +94,16 @@
       ]
     },
     {
-      "feld": "04 Reaktionen worauf",
-      "nr": "04",
+      "feld": "06 Reaktionen worauf",
+      "nr": "06",
       "frage": "Wenn ja: Worauf genau?",
       "typ": "text",
       "pflicht": false,
       "abschnitt": "Wie sich die Haut anfühlt"
     },
     {
-      "feld": "05 Was stört",
-      "nr": "05",
+      "feld": "07 Was stört",
+      "nr": "07",
       "frage": "Was stört dich an deiner Haut? Kreuz alles an, was zutrifft.",
       "typ": "multi_select",
       "pflicht": false,
@@ -100,83 +123,168 @@
       ]
     },
     {
-      "feld": "06 Eine Sache ändern",
-      "nr": "06",
+      "feld": "08 Eine Sache ändern",
+      "nr": "08",
       "frage": "Wenn du nur eine Sache ändern könntest – welche?",
       "typ": "text",
       "pflicht": false,
       "abschnitt": "Was dich stört"
     },
     {
-      "feld": "07 Stellen außerhalb Gesicht",
-      "nr": "07",
+      "feld": "09 Stellen außerhalb Gesicht",
+      "nr": "09",
       "frage": "Gibt es Stellen außerhalb des Gesichts, die dich stören?",
       "typ": "multi_select",
       "pflicht": false,
       "abschnitt": "Was dich stört",
       "optionen": [
-        "Rücken / Brust (Pickel)",
+        "Rücken / Brust / Dekolleté (Pickel)",
         "Kopfhaut (Schuppen / Jucken)",
         "Hände (rissig)",
         "Füße (Hornhaut)",
+        "Hals / Dekolleté (Falten)",
         "keine"
       ]
     },
     {
-      "feld": "08 Rasur wie oft",
-      "nr": "08",
-      "frage": "Wie oft rasierst du dich?",
+      "feld": "10 Rasur wie oft",
+      "nr": "10",
+      "frage": "Wie oft rasierst du dein Gesicht?",
       "typ": "select",
       "pflicht": false,
-      "abschnitt": "Rasur",
+      "abschnitt": "Rasur, Make-up und Haarentfernung",
       "optionen": [
         "täglich",
         "2–3× pro Woche",
         "seltener",
         "gar nicht (Bart)"
-      ]
+      ],
+      "nurFuer": "männlich"
     },
     {
-      "feld": "09 Rasur womit",
-      "nr": "09",
+      "feld": "11 Rasur womit",
+      "nr": "11",
       "frage": "Womit rasierst du dich?",
       "typ": "select",
       "pflicht": false,
-      "abschnitt": "Rasur",
+      "abschnitt": "Rasur, Make-up und Haarentfernung",
       "optionen": [
         "Nassrasierer",
         "Elektrorasierer",
         "beides",
         "Trimmer"
-      ]
+      ],
+      "nurFuer": "männlich"
     },
     {
-      "feld": "10 Probleme nach Rasur",
-      "nr": "10",
-      "frage": "Hast du Probleme nach der Rasur?",
+      "feld": "12 Probleme Rasur und Bart",
+      "nr": "12",
+      "frage": "Hast du Probleme nach der Rasur oder unter dem Bart?",
       "typ": "multi_select",
       "pflicht": false,
-      "abschnitt": "Rasur",
+      "abschnitt": "Rasur, Make-up und Haarentfernung",
       "optionen": [
         "Rasurbrand / Brennen",
         "eingewachsene Haare",
         "kleine Pickel",
         "Schnitte",
         "trockene Haut danach",
+        "Jucken / Schuppen unterm Bart",
         "keine Probleme"
-      ]
+      ],
+      "nurFuer": "männlich"
     },
     {
-      "feld": "11 Produkte Rasur",
-      "nr": "11",
+      "feld": "13 Produkte Rasur",
+      "nr": "13",
       "frage": "Was benutzt du vor und nach der Rasur? Die Marke reicht.",
       "typ": "text",
       "pflicht": false,
-      "abschnitt": "Rasur"
+      "abschnitt": "Rasur, Make-up und Haarentfernung",
+      "nurFuer": "männlich"
     },
     {
-      "feld": "12 Gesicht waschen womit",
-      "nr": "12",
+      "feld": "14 Make-up wie oft",
+      "nr": "14",
+      "frage": "Wie oft trägst du Make-up?",
+      "typ": "select",
+      "pflicht": false,
+      "abschnitt": "Rasur, Make-up und Haarentfernung",
+      "optionen": [
+        "nie",
+        "zu Anlässen",
+        "ein paar Mal pro Woche",
+        "täglich"
+      ],
+      "nurFuer": "weiblich"
+    },
+    {
+      "feld": "15 Make-up was",
+      "nr": "15",
+      "frage": "Was davon?",
+      "typ": "multi_select",
+      "pflicht": false,
+      "abschnitt": "Rasur, Make-up und Haarentfernung",
+      "optionen": [
+        "Foundation / BB-Cream",
+        "Concealer",
+        "Puder",
+        "Rouge / Bronzer",
+        "Augen-Make-up",
+        "Lippenstift",
+        "getönte Tagescreme"
+      ],
+      "nurFuer": "weiblich"
+    },
+    {
+      "feld": "16 Abschminken",
+      "nr": "16",
+      "frage": "Womit schminkst du dich abends ab?",
+      "typ": "multi_select",
+      "pflicht": false,
+      "abschnitt": "Rasur, Make-up und Haarentfernung",
+      "optionen": [
+        "Mizellenwasser",
+        "Reinigungsöl / -balsam",
+        "Abschminktücher",
+        "nur Gesichtsreiniger",
+        "gar nicht / nicht immer"
+      ],
+      "nurFuer": "weiblich"
+    },
+    {
+      "feld": "17 Haarentfernung Körper",
+      "nr": "17",
+      "frage": "Entfernst du Haare am Körper? Zum Beispiel an Beinen, Achseln, Intimbereich, Brust oder Rücken.",
+      "typ": "multi_select",
+      "pflicht": false,
+      "abschnitt": "Rasur, Make-up und Haarentfernung",
+      "optionen": [
+        "nein",
+        "Rasur",
+        "Epilierer / Wachs",
+        "Enthaarungscreme",
+        "Laser / IPL"
+      ]
+    },
+    {
+      "feld": "18 Probleme Haarentfernung",
+      "nr": "18",
+      "frage": "Hast du Probleme danach?",
+      "typ": "multi_select",
+      "pflicht": false,
+      "abschnitt": "Rasur, Make-up und Haarentfernung",
+      "optionen": [
+        "Rasurbrand / Rötung",
+        "eingewachsene Haare",
+        "Pickelchen",
+        "Juckreiz",
+        "keine"
+      ]
+    },
+    {
+      "feld": "19 Gesicht waschen womit",
+      "nr": "19",
       "frage": "Womit wäschst du dein Gesicht?",
       "typ": "multi_select",
       "pflicht": false,
@@ -190,8 +298,8 @@
       ]
     },
     {
-      "feld": "13 Waschen wie oft",
-      "nr": "13",
+      "feld": "20 Waschen wann",
+      "nr": "20",
       "frage": "Wann wäschst du dein Gesicht?",
       "typ": "select",
       "pflicht": false,
@@ -204,8 +312,8 @@
       ]
     },
     {
-      "feld": "14 Eincremen",
-      "nr": "14",
+      "feld": "21 Eincremen",
+      "nr": "21",
       "frage": "Cremst du dein Gesicht ein?",
       "typ": "select",
       "pflicht": false,
@@ -218,16 +326,36 @@
       ]
     },
     {
-      "feld": "15 Produkte im Bad",
-      "nr": "15",
+      "feld": "22 Wirkstoffe",
+      "nr": "22",
+      "frage": "Benutzt du Seren, Peelings oder Wirkstoffe? Zum Beispiel Vitamin C, Retinol oder Säuren.",
+      "typ": "select",
+      "pflicht": false,
+      "abschnitt": "Deine Routine",
+      "optionen": [
+        "nein",
+        "ja"
+      ]
+    },
+    {
+      "feld": "23 Wirkstoffe welche",
+      "nr": "23",
+      "frage": "Wenn ja: Welche?",
+      "typ": "text",
+      "pflicht": false,
+      "abschnitt": "Deine Routine"
+    },
+    {
+      "feld": "24 Produkte im Bad",
+      "nr": "24",
       "frage": "Welche Produkte stehen aktuell im Bad und werden wirklich benutzt? Marke und Produktname reichen.",
       "typ": "text",
       "pflicht": false,
       "abschnitt": "Deine Routine"
     },
     {
-      "feld": "16 Schritte pro Tag",
-      "nr": "16",
+      "feld": "25 Schritte pro Tag",
+      "nr": "25",
       "frage": "Wie viele Schritte bist du bereit zu machen – realistisch, jeden Tag? Ein Plan, der nicht gemacht wird, wirkt nicht. Lieber klein und ehrlich.",
       "typ": "select",
       "pflicht": false,
@@ -240,8 +368,8 @@
       ]
     },
     {
-      "feld": "17 Sonnenschutz Gesicht",
-      "nr": "17",
+      "feld": "26 Sonnenschutz Gesicht",
+      "nr": "26",
       "frage": "Benutzt du Sonnenschutz im Gesicht?",
       "typ": "select",
       "pflicht": false,
@@ -250,12 +378,13 @@
         "nie",
         "nur im Urlaub / Strand",
         "bei Sport draußen",
+        "nur über Make-up / Tagescreme mit LSF",
         "täglich"
       ]
     },
     {
-      "feld": "18 Zeit draußen werktags",
-      "nr": "18",
+      "feld": "27 Zeit draußen werktags",
+      "nr": "27",
       "frage": "Wie viel Zeit verbringst du werktags draußen?",
       "typ": "select",
       "pflicht": false,
@@ -268,22 +397,22 @@
       ]
     },
     {
-      "feld": "19 Sonnenbrille und Kappe",
-      "nr": "19",
-      "frage": "Trägst du draußen Sonnenbrille und Kappe?",
+      "feld": "28 Sonnenbrille und Kappe",
+      "nr": "28",
+      "frage": "Trägst du draußen Sonnenbrille und Kappe oder Hut?",
       "typ": "select",
       "pflicht": false,
       "abschnitt": "Sonne",
       "optionen": [
         "nein",
         "Sonnenbrille",
-        "Kappe",
+        "Kappe / Hut",
         "beides"
       ]
     },
     {
-      "feld": "20 Sonnencreme gestört",
-      "nr": "20",
+      "feld": "29 Sonnencreme gestört",
+      "nr": "29",
       "frage": "Was hat dich an Sonnencreme bisher gestört?",
       "typ": "multi_select",
       "pflicht": false,
@@ -293,21 +422,14 @@
         "brennt in den Augen",
         "weißer Film",
         "Geruch",
+        "verträgt sich nicht mit Make-up",
         "vergesse es einfach",
         "nichts"
       ]
     },
     {
-      "feld": "21 Alter",
-      "nr": "21",
-      "frage": "Wie alt bist du?",
-      "typ": "number",
-      "pflicht": false,
-      "abschnitt": "Gesundheit"
-    },
-    {
-      "feld": "22 Hautdiagnosen",
-      "nr": "22",
+      "feld": "30 Hautdiagnosen",
+      "nr": "30",
       "frage": "Hast du bekannte Hautdiagnosen?",
       "typ": "multi_select",
       "pflicht": false,
@@ -322,16 +444,16 @@
       ]
     },
     {
-      "feld": "23 Medikamente",
-      "nr": "23",
+      "feld": "31 Medikamente",
+      "nr": "31",
       "frage": "Nimmst du Medikamente – regelmäßig oder aktuell? Wichtig: Manche Mittel machen die Haut lichtempfindlich.",
       "typ": "text",
       "pflicht": false,
       "abschnitt": "Gesundheit"
     },
     {
-      "feld": "24 Allergien",
-      "nr": "24",
+      "feld": "32 Allergien",
+      "nr": "32",
       "frage": "Hast du bekannte Allergien oder Unverträglichkeiten?",
       "typ": "multi_select",
       "pflicht": false,
@@ -345,9 +467,40 @@
       ]
     },
     {
-      "feld": "25 Letzter Hautarzt",
-      "nr": "25",
-      "frage": "Wann warst du zuletzt beim Hautarzt? Muttermal-Kontrolle ab 35 alle 2 Jahre – unabhängig von Pflege.",
+      "feld": "33 Haut und Zyklus",
+      "nr": "33",
+      "frage": "Verändert sich deine Haut mit dem Zyklus?",
+      "typ": "multi_select",
+      "pflicht": false,
+      "abschnitt": "Gesundheit",
+      "optionen": [
+        "nein",
+        "Pickel vor der Periode",
+        "trockener / empfindlicher",
+        "weiß ich nicht"
+      ],
+      "nurFuer": "weiblich"
+    },
+    {
+      "feld": "34 Hormone aktuell",
+      "nr": "34",
+      "frage": "Trifft etwas davon gerade zu? Wichtig: In Schwangerschaft und Stillzeit sind manche Wirkstoffe nicht geeignet, zum Beispiel Retinoide.",
+      "typ": "multi_select",
+      "pflicht": false,
+      "abschnitt": "Gesundheit",
+      "optionen": [
+        "hormonelle Verhütung",
+        "schwanger / Kinderwunsch",
+        "Stillzeit",
+        "Wechseljahre",
+        "nichts davon"
+      ],
+      "nurFuer": "weiblich"
+    },
+    {
+      "feld": "35 Letzte Hautarztpraxis",
+      "nr": "35",
+      "frage": "Wann warst du zuletzt in einer Hautarztpraxis? Hautkrebs-Screening ab 35 alle 2 Jahre – unabhängig von Pflege.",
       "typ": "select",
       "pflicht": false,
       "abschnitt": "Gesundheit",
@@ -359,8 +512,8 @@
       ]
     },
     {
-      "feld": "26 Auffällige Stellen",
-      "nr": "26",
+      "feld": "36 Auffällige Stellen",
+      "nr": "36",
       "frage": "Hast du auffällige Muttermale, Stellen, die sich verändert haben, oder Wunden, die nicht heilen?",
       "typ": "select",
       "pflicht": false,
@@ -371,8 +524,8 @@
       ]
     },
     {
-      "feld": "27 Sport wie oft",
-      "nr": "27",
+      "feld": "37 Sport wie oft",
+      "nr": "37",
       "frage": "Wie oft machst du Sport?",
       "typ": "select",
       "pflicht": false,
@@ -385,8 +538,8 @@
       ]
     },
     {
-      "feld": "28 Schwitzen beim Sport",
-      "nr": "28",
+      "feld": "38 Schwitzen beim Sport",
+      "nr": "38",
       "frage": "Schwitzt du dabei stark?",
       "typ": "select",
       "pflicht": false,
@@ -398,8 +551,8 @@
       ]
     },
     {
-      "feld": "29 Duschen nach Sport",
-      "nr": "29",
+      "feld": "39 Duschen nach Sport",
+      "nr": "39",
       "frage": "Duschst du direkt nach dem Sport?",
       "typ": "select",
       "pflicht": false,
@@ -411,8 +564,8 @@
       ]
     },
     {
-      "feld": "30 Rauchen",
-      "nr": "30",
+      "feld": "40 Rauchen",
+      "nr": "40",
       "frage": "Rauchst du?",
       "typ": "select",
       "pflicht": false,
@@ -424,8 +577,8 @@
       ]
     },
     {
-      "feld": "31 Schlaf",
-      "nr": "31",
+      "feld": "41 Schlaf",
+      "nr": "41",
       "frage": "Wie viele Stunden schläfst du pro Nacht im Schnitt?",
       "typ": "select",
       "pflicht": false,
@@ -438,16 +591,16 @@
       ]
     },
     {
-      "feld": "32 Arbeitsumfeld",
-      "nr": "32",
+      "feld": "42 Arbeitsumfeld",
+      "nr": "42",
       "frage": "Arbeitest du in trockener Luft, Hitze, Kälte oder mit Chemikalien?",
       "typ": "text",
       "pflicht": false,
       "abschnitt": "Alltag"
     },
     {
-      "feld": "33 Geht gar nicht",
-      "nr": "33",
+      "feld": "43 Geht gar nicht",
+      "nr": "43",
       "frage": "Was geht für dich gar nicht?",
       "typ": "multi_select",
       "pflicht": false,
@@ -462,8 +615,8 @@
       ]
     },
     {
-      "feld": "34 Duft im Produkt",
-      "nr": "34",
+      "feld": "44 Duft im Produkt",
+      "nr": "44",
       "frage": "Magst du Duft im Produkt?",
       "typ": "select",
       "pflicht": false,
@@ -475,8 +628,8 @@
       ]
     },
     {
-      "feld": "35 Budget",
-      "nr": "35",
+      "feld": "45 Budget",
+      "nr": "45",
       "frage": "Wie viel Budget hast du für die Grundausstattung? Gemeint sind 3 bis 4 Produkte, die mehrere Monate halten.",
       "typ": "select",
       "pflicht": false,
@@ -489,8 +642,8 @@
       ]
     },
     {
-      "feld": "36 Einkauf",
-      "nr": "36",
+      "feld": "46 Einkauf",
+      "nr": "46",
       "frage": "Wo kaufst du ein?",
       "typ": "multi_select",
       "pflicht": false,
@@ -504,8 +657,8 @@
       ]
     },
     {
-      "feld": "37 Produkte hingestellt",
-      "nr": "37",
+      "feld": "47 Produkte hingestellt",
+      "nr": "47",
       "frage": "Würdest du Produkte benutzen, die dir ins Bad gestellt werden – auch ohne dich damit zu beschäftigen?",
       "typ": "select",
       "pflicht": false,
@@ -517,21 +670,21 @@
       ]
     },
     {
-      "feld": "38 Woran merken",
-      "nr": "38",
+      "feld": "48 Woran merken",
+      "nr": "48",
       "frage": "Woran würdest du in 3 Monaten merken, dass es sich gelohnt hat?",
       "typ": "text",
       "pflicht": false,
       "abschnitt": "Ziel"
     },
     {
-      "feld": "39 Anlass",
-      "nr": "39",
+      "feld": "49 Anlass",
+      "nr": "49",
       "frage": "Gibt es einen Anlass? Urlaub, Hochzeit, Fotos, ein Termin?",
       "typ": "text",
       "pflicht": false,
       "abschnitt": "Ziel"
     }
   ],
-  "abschlussText": "Vielen Dank für deine Antworten! Am hilfreichsten sind jetzt noch zwei Fotos: eins von den Produkten, die du aktuell benutzt (am einfachsten alles auf ein Handtuch legen), und eins von deinem Gesicht bei Tageslicht ohne Blitz – Stirn, Wange, Kinn. Schick sie mir einfach direkt. Damit kann ich deinen Plan deutlich genauer zuschneiden."
+  "abschlussText": "Vielen Dank für deine Antworten! Am hilfreichsten sind jetzt noch zwei Fotos: eins von den Produkten, die du aktuell benutzt (am einfachsten alles auf ein Handtuch legen), und eins von deinem Gesicht bei Tageslicht, ohne Blitz und ohne Make-up – Stirn, Wange, Kinn. Schick sie mir einfach direkt. Damit kann ich deinen Plan deutlich genauer zuschneiden."
 }

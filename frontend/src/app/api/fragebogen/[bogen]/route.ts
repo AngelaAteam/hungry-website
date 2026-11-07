@@ -20,6 +20,7 @@ import { findeOderLegeAn, legeAn } from '@/lib/notion'
 import { meldeEingang, bestaetige, meldeFehler } from '@/lib/mail'
 import { uebernehmeInsCrm } from '@/lib/crm'
 import { legeKalorienrechnerAn } from '@/lib/kalorienrechner'
+import { istSichtbar, type NurFuer } from '../../../fragebogen/sichtbar'
 import energie from '../../../fragebogen/config/energie.json'
 import sport from '../../../fragebogen/config/sport.json'
 import hautpflege from '../../../fragebogen/config/hautpflege.json'
@@ -31,6 +32,7 @@ type Frage = {
   feld: string
   typ: 'select' | 'multi_select' | 'text' | 'number'
   optionen?: string[]
+  nurFuer?: NurFuer
 }
 type Bogen = {
   id: string
@@ -38,6 +40,7 @@ type Bogen = {
   notionDatenbank: string
   einverstaendnisFeld: string
   fragen: Frage[]
+  geschlechtFeld?: string
   naechster?: { titel: string }
   abschlussText?: string
 }
@@ -98,6 +101,7 @@ export async function POST(req: Request, ctx: { params: Promise<{ bogen: string 
   for (const f of bogen.fragen) {
     const w = antworten[f.feld]
     if (w === undefined || w === null || w === '') continue // keine Pflichtfragen
+    if (!istSichtbar(f, antworten, bogen.geschlechtFeld)) continue // Frage der anderen Strecke
 
     if (f.typ === 'select') {
       if (typeof w !== 'string' || !f.optionen?.includes(w)) {
@@ -147,8 +151,13 @@ export async function POST(req: Request, ctx: { params: Promise<{ bogen: string 
   const nachrichten: string[] = []
   if (kundin) {
     try {
-      // Der Hautbogen fragt nur das Alter ab — unter eigenem Feldnamen
-      const crmAntworten = id === 'hautpflege' ? { '23a Alter': antworten['21 Alter'] } : antworten
+      // Der Hautbogen fragt Alter und Geschlecht unter eigenen Feldnamen ab
+      const crmAntworten = id === 'hautpflege'
+        ? {
+            '23a Alter': antworten['02 Alter'],
+            '23d Geschlecht': antworten['01 Geschlecht'] === 'divers / keine Angabe' ? 'keine Angabe' : antworten['01 Geschlecht'],
+          }
+        : antworten
       const u = await uebernehmeInsCrm(token, kundin, crmAntworten, true)
       if (u.offen.length) nachrichten.push(`Nicht ins CRM übernommen: ${u.offen.join(', ')} — bitte selbst setzen.`)
     } catch { nachrichten.push('Übernahme ins CRM fehlgeschlagen — bitte Grunddaten selbst eintragen.') }

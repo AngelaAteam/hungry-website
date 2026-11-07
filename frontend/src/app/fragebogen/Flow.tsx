@@ -12,6 +12,7 @@
  */
 
 import { useEffect, useMemo, useState } from 'react'
+import { istSichtbar, type NurFuer } from './sichtbar'
 
 export type Frage = {
   feld: string
@@ -21,6 +22,8 @@ export type Frage = {
   pflicht: boolean
   abschnitt: string
   optionen?: string[]
+  /* Nur fuer ein Geschlecht — siehe sichtbar.ts */
+  nurFuer?: NurFuer
 }
 
 export type Bogen = {
@@ -35,6 +38,9 @@ export type Bogen = {
      Essstoerungs-Screening, damit klar ist, warum gefragt wird. */
   abschnittHinweise?: Record<string, string>
   fragen: Frage[]
+  /* Feld mit der Geschlechts-Frage. Gesetzt = Fragen mit nurFuer werden je
+     nach Antwort ein- oder ausgeblendet. */
+  geschlechtFeld?: string
   /* Optional: direkt im Anschluss auszufuellender zweiter Bogen.
      Damit reicht EIN Link an die Kundin statt zwei. */
   naechster?: { id: string; titel: string; hinweis: string }
@@ -128,17 +134,23 @@ export default function Flow({ bogen }: { bogen: Bogen }) {
     merke({ ...stand, antworten: { ...stand.antworten, [feld]: wert } })
 
   const fragenIm = useMemo(
-    () => (a: string) => bogen.fragen.filter((f) => f.abschnitt === a),
-    [bogen.fragen],
+    () => (a: string) =>
+      bogen.fragen.filter((f) => f.abschnitt === a && istSichtbar(f, stand.antworten, bogen.geschlechtFeld)),
+    [bogen.fragen, bogen.geschlechtFeld, stand.antworten],
+  )
+
+  const sichtbare = useMemo(
+    () => bogen.fragen.filter((f) => istSichtbar(f, stand.antworten, bogen.geschlechtFeld)),
+    [bogen.fragen, bogen.geschlechtFeld, stand.antworten],
   )
 
   const beantwortet = useMemo(() => {
     const a = stand.antworten
-    return bogen.fragen.filter((f) => {
+    return sichtbare.filter((f) => {
       const v = a[f.feld]
       return Array.isArray(v) ? v.length > 0 : v !== undefined && v !== ''
     }).length
-  }, [stand.antworten, bogen.fragen])
+  }, [stand.antworten, sichtbare])
 
   function weiter() {
     setHinweis('')
@@ -179,7 +191,10 @@ export default function Flow({ bogen }: { bogen: Bogen }) {
           nachname: stand.nachname.trim(),
           email: stand.email.trim(),
           einverstaendnis: true,
-          antworten: stand.antworten,
+          // Nur sichtbare Fragen — wer das Geschlecht nachtraeglich aendert,
+          // schickt keine Antworten aus der anderen Strecke mit
+          antworten: Object.fromEntries(sichtbare.filter((f) => f.feld in stand.antworten)
+            .map((f) => [f.feld, stand.antworten[f.feld]])),
           falle, // Honigtopf — Bots fuellen ihn, Menschen sehen ihn nicht
         }),
       })
@@ -260,7 +275,7 @@ export default function Flow({ bogen }: { bogen: Bogen }) {
         </h1>
         <p className="measure mt-5 leading-relaxed text-muted">{bogen.untertitel}</p>
         <p className="measure mt-3 text-sm leading-relaxed text-muted">
-          {bogen.fragen.length} Fragen in {abschnitte.length} Abschnitten. Keine davon ist Pflicht —
+          {sichtbare.length} Fragen in {abschnitte.length} Abschnitten. Keine davon ist Pflicht —
           lass weg, was nicht passt. Du kannst jederzeit aufhören und später weitermachen, dein
           Zwischenstand bleibt auf diesem Gerät.
         </p>
@@ -326,7 +341,7 @@ export default function Flow({ bogen }: { bogen: Bogen }) {
           <div className="h-full rounded-full bg-punch transition-all" style={{ width: `${anteil}%` }} />
         </div>
         <p className="mt-2 flex flex-wrap items-center gap-x-2 text-xs text-muted">
-          <span>{beantwortet} von {bogen.fragen.length} Fragen beantwortet</span>
+          <span>{beantwortet} von {sichtbare.length} Fragen beantwortet</span>
           <span aria-hidden>·</span>
           <span>{stand.vorname} {stand.nachname}</span>
           <button type="button" onClick={() => gehZu(0)} className="underline underline-offset-2 transition hover:text-berry">
