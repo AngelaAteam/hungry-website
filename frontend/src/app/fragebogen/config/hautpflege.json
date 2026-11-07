@@ -1,0 +1,537 @@
+{
+  "id": "hautpflege",
+  "titel": "Hautpflege",
+  "untertitel": "Grundlage für ein einfaches, alltagstaugliches Pflegeprogramm. Dauert etwa 15 Minuten. Es gibt keine falschen Antworten – je ehrlicher, desto besser passt der Plan hinterher.",
+  "notionDatenbank": "1e1e9168-8a98-4981-a483-7caeb17e65fd",
+  "einverstaendnisFeld": "40 Einverständnis",
+  "einverstaendnisText": "Ich speichere deine Antworten in meinem privaten Notion-Bereich und verwende sie ausschließlich für deinen Pflegeplan. Keine Weitergabe an Dritte. Löschung jederzeit auf Wunsch.",
+  "abschnitte": [
+    "Wie sich die Haut anfühlt",
+    "Was dich stört",
+    "Rasur",
+    "Deine Routine",
+    "Sonne",
+    "Gesundheit",
+    "Alltag",
+    "Vorlieben und Grenzen",
+    "Ziel"
+  ],
+  "abschnittHinweise": {
+    "Rasur": "Falls du dich nicht rasierst, überspring den Abschnitt einfach.",
+    "Deine Routine": "Ehrlich, nicht wie es sein sollte.",
+    "Gesundheit": "Ich bin keine Ärztin. Diese Angaben helfen mir nur einzuschätzen, was im Plan Rücksicht braucht und wann ich dich an eine Fachstelle verweise."
+  },
+  "nurInNotion": [
+    "A1 Was mir auffällt",
+    "A2 Was im Alltag schadet",
+    "A3 Bereitschaft dranbleiben"
+  ],
+  "fragen": [
+    {
+      "feld": "01 Hautgefühl nach Waschen",
+      "nr": "01",
+      "frage": "Wie fühlt sich dein Gesicht 20–30 Minuten nach dem Waschen an – ohne Creme? Das ist der beste Einzeltest für deinen Hauttyp. Mach ihn am besten einmal, bevor du weiter ausfüllst.",
+      "typ": "select",
+      "pflicht": false,
+      "abschnitt": "Wie sich die Haut anfühlt",
+      "optionen": [
+        "spannt und ist rau",
+        "normal - unauffällig",
+        "glänzt an Stirn und Nase",
+        "glänzt überall"
+      ]
+    },
+    {
+      "feld": "02 Glanzstellen",
+      "nr": "02",
+      "frage": "Wo glänzt deine Haut im Lauf des Tages?",
+      "typ": "multi_select",
+      "pflicht": false,
+      "abschnitt": "Wie sich die Haut anfühlt",
+      "optionen": [
+        "nirgends",
+        "Stirn",
+        "Nase",
+        "Kinn",
+        "Wangen",
+        "überall"
+      ]
+    },
+    {
+      "feld": "03 Reaktionen",
+      "nr": "03",
+      "frage": "Reagiert deine Haut schnell mit Brennen, Jucken oder Rötung? Zum Beispiel auf Aftershave, Duschgel, Kälte oder Wolle.",
+      "typ": "select",
+      "pflicht": false,
+      "abschnitt": "Wie sich die Haut anfühlt",
+      "optionen": [
+        "nein",
+        "manchmal",
+        "ja - deutlich"
+      ]
+    },
+    {
+      "feld": "04 Reaktionen worauf",
+      "nr": "04",
+      "frage": "Wenn ja: Worauf genau?",
+      "typ": "text",
+      "pflicht": false,
+      "abschnitt": "Wie sich die Haut anfühlt"
+    },
+    {
+      "feld": "05 Was stört",
+      "nr": "05",
+      "frage": "Was stört dich an deiner Haut? Kreuz alles an, was zutrifft.",
+      "typ": "multi_select",
+      "pflicht": false,
+      "abschnitt": "Was dich stört",
+      "optionen": [
+        "Pickel / Mitesser",
+        "Rötungen",
+        "Trockenheit / Schuppen",
+        "fettiger Glanz",
+        "große Poren",
+        "Falten / Linien",
+        "müdes Aussehen",
+        "Augenringe",
+        "Pigmentflecken",
+        "Juckreiz",
+        "nichts davon"
+      ]
+    },
+    {
+      "feld": "06 Eine Sache ändern",
+      "nr": "06",
+      "frage": "Wenn du nur eine Sache ändern könntest – welche?",
+      "typ": "text",
+      "pflicht": false,
+      "abschnitt": "Was dich stört"
+    },
+    {
+      "feld": "07 Stellen außerhalb Gesicht",
+      "nr": "07",
+      "frage": "Gibt es Stellen außerhalb des Gesichts, die dich stören?",
+      "typ": "multi_select",
+      "pflicht": false,
+      "abschnitt": "Was dich stört",
+      "optionen": [
+        "Rücken / Brust (Pickel)",
+        "Kopfhaut (Schuppen / Jucken)",
+        "Hände (rissig)",
+        "Füße (Hornhaut)",
+        "keine"
+      ]
+    },
+    {
+      "feld": "08 Rasur wie oft",
+      "nr": "08",
+      "frage": "Wie oft rasierst du dich?",
+      "typ": "select",
+      "pflicht": false,
+      "abschnitt": "Rasur",
+      "optionen": [
+        "täglich",
+        "2–3× pro Woche",
+        "seltener",
+        "gar nicht (Bart)"
+      ]
+    },
+    {
+      "feld": "09 Rasur womit",
+      "nr": "09",
+      "frage": "Womit rasierst du dich?",
+      "typ": "select",
+      "pflicht": false,
+      "abschnitt": "Rasur",
+      "optionen": [
+        "Nassrasierer",
+        "Elektrorasierer",
+        "beides",
+        "Trimmer"
+      ]
+    },
+    {
+      "feld": "10 Probleme nach Rasur",
+      "nr": "10",
+      "frage": "Hast du Probleme nach der Rasur?",
+      "typ": "multi_select",
+      "pflicht": false,
+      "abschnitt": "Rasur",
+      "optionen": [
+        "Rasurbrand / Brennen",
+        "eingewachsene Haare",
+        "kleine Pickel",
+        "Schnitte",
+        "trockene Haut danach",
+        "keine Probleme"
+      ]
+    },
+    {
+      "feld": "11 Produkte Rasur",
+      "nr": "11",
+      "frage": "Was benutzt du vor und nach der Rasur? Die Marke reicht.",
+      "typ": "text",
+      "pflicht": false,
+      "abschnitt": "Rasur"
+    },
+    {
+      "feld": "12 Gesicht waschen womit",
+      "nr": "12",
+      "frage": "Womit wäschst du dein Gesicht?",
+      "typ": "multi_select",
+      "pflicht": false,
+      "abschnitt": "Deine Routine",
+      "optionen": [
+        "nur Wasser",
+        "Duschgel / Seife",
+        "Gesichtsreiniger",
+        "Reinigungstücher",
+        "gar nicht"
+      ]
+    },
+    {
+      "feld": "13 Waschen wie oft",
+      "nr": "13",
+      "frage": "Wann wäschst du dein Gesicht?",
+      "typ": "select",
+      "pflicht": false,
+      "abschnitt": "Deine Routine",
+      "optionen": [
+        "morgens",
+        "abends",
+        "beides",
+        "unregelmäßig"
+      ]
+    },
+    {
+      "feld": "14 Eincremen",
+      "nr": "14",
+      "frage": "Cremst du dein Gesicht ein?",
+      "typ": "select",
+      "pflicht": false,
+      "abschnitt": "Deine Routine",
+      "optionen": [
+        "nie",
+        "wenn es spannt",
+        "1× täglich",
+        "morgens und abends"
+      ]
+    },
+    {
+      "feld": "15 Produkte im Bad",
+      "nr": "15",
+      "frage": "Welche Produkte stehen aktuell im Bad und werden wirklich benutzt? Marke und Produktname reichen.",
+      "typ": "text",
+      "pflicht": false,
+      "abschnitt": "Deine Routine"
+    },
+    {
+      "feld": "16 Schritte pro Tag",
+      "nr": "16",
+      "frage": "Wie viele Schritte bist du bereit zu machen – realistisch, jeden Tag? Ein Plan, der nicht gemacht wird, wirkt nicht. Lieber klein und ehrlich.",
+      "typ": "select",
+      "pflicht": false,
+      "abschnitt": "Deine Routine",
+      "optionen": [
+        "1 Schritt",
+        "2 Schritte",
+        "3 Schritte",
+        "mehr - wenn es was bringt"
+      ]
+    },
+    {
+      "feld": "17 Sonnenschutz Gesicht",
+      "nr": "17",
+      "frage": "Benutzt du Sonnenschutz im Gesicht?",
+      "typ": "select",
+      "pflicht": false,
+      "abschnitt": "Sonne",
+      "optionen": [
+        "nie",
+        "nur im Urlaub / Strand",
+        "bei Sport draußen",
+        "täglich"
+      ]
+    },
+    {
+      "feld": "18 Zeit draußen werktags",
+      "nr": "18",
+      "frage": "Wie viel Zeit verbringst du werktags draußen?",
+      "typ": "select",
+      "pflicht": false,
+      "abschnitt": "Sonne",
+      "optionen": [
+        "unter 30 Min",
+        "30–60 Min",
+        "1–3 Std",
+        "mehr als 3 Std"
+      ]
+    },
+    {
+      "feld": "19 Sonnenbrille und Kappe",
+      "nr": "19",
+      "frage": "Trägst du draußen Sonnenbrille und Kappe?",
+      "typ": "select",
+      "pflicht": false,
+      "abschnitt": "Sonne",
+      "optionen": [
+        "nein",
+        "Sonnenbrille",
+        "Kappe",
+        "beides"
+      ]
+    },
+    {
+      "feld": "20 Sonnencreme gestört",
+      "nr": "20",
+      "frage": "Was hat dich an Sonnencreme bisher gestört?",
+      "typ": "multi_select",
+      "pflicht": false,
+      "abschnitt": "Sonne",
+      "optionen": [
+        "klebt / fettet",
+        "brennt in den Augen",
+        "weißer Film",
+        "Geruch",
+        "vergesse es einfach",
+        "nichts"
+      ]
+    },
+    {
+      "feld": "21 Alter",
+      "nr": "21",
+      "frage": "Wie alt bist du?",
+      "typ": "number",
+      "pflicht": false,
+      "abschnitt": "Gesundheit"
+    },
+    {
+      "feld": "22 Hautdiagnosen",
+      "nr": "22",
+      "frage": "Hast du bekannte Hautdiagnosen?",
+      "typ": "multi_select",
+      "pflicht": false,
+      "abschnitt": "Gesundheit",
+      "optionen": [
+        "Neurodermitis",
+        "Schuppenflechte",
+        "Rosazea",
+        "seborrhoisches Ekzem",
+        "Akne (früher / heute)",
+        "keine"
+      ]
+    },
+    {
+      "feld": "23 Medikamente",
+      "nr": "23",
+      "frage": "Nimmst du Medikamente – regelmäßig oder aktuell? Wichtig: Manche Mittel machen die Haut lichtempfindlich.",
+      "typ": "text",
+      "pflicht": false,
+      "abschnitt": "Gesundheit"
+    },
+    {
+      "feld": "24 Allergien",
+      "nr": "24",
+      "frage": "Hast du bekannte Allergien oder Unverträglichkeiten?",
+      "typ": "multi_select",
+      "pflicht": false,
+      "abschnitt": "Gesundheit",
+      "optionen": [
+        "Duftstoffe",
+        "Nickel",
+        "Pflaster / Klebstoff",
+        "Konservierungsstoffe",
+        "keine bekannten"
+      ]
+    },
+    {
+      "feld": "25 Letzter Hautarzt",
+      "nr": "25",
+      "frage": "Wann warst du zuletzt beim Hautarzt? Muttermal-Kontrolle ab 35 alle 2 Jahre – unabhängig von Pflege.",
+      "typ": "select",
+      "pflicht": false,
+      "abschnitt": "Gesundheit",
+      "optionen": [
+        "nie",
+        "vor über 2 Jahren",
+        "vor 1–2 Jahren",
+        "im letzten Jahr"
+      ]
+    },
+    {
+      "feld": "26 Auffällige Stellen",
+      "nr": "26",
+      "frage": "Hast du auffällige Muttermale, Stellen, die sich verändert haben, oder Wunden, die nicht heilen?",
+      "typ": "select",
+      "pflicht": false,
+      "abschnitt": "Gesundheit",
+      "optionen": [
+        "nein",
+        "ja"
+      ]
+    },
+    {
+      "feld": "27 Sport wie oft",
+      "nr": "27",
+      "frage": "Wie oft machst du Sport?",
+      "typ": "select",
+      "pflicht": false,
+      "abschnitt": "Alltag",
+      "optionen": [
+        "kaum Sport",
+        "1–2× pro Woche",
+        "3–4× pro Woche",
+        "fast täglich"
+      ]
+    },
+    {
+      "feld": "28 Schwitzen beim Sport",
+      "nr": "28",
+      "frage": "Schwitzt du dabei stark?",
+      "typ": "select",
+      "pflicht": false,
+      "abschnitt": "Alltag",
+      "optionen": [
+        "kaum",
+        "mittel",
+        "stark"
+      ]
+    },
+    {
+      "feld": "29 Duschen nach Sport",
+      "nr": "29",
+      "frage": "Duschst du direkt nach dem Sport?",
+      "typ": "select",
+      "pflicht": false,
+      "abschnitt": "Alltag",
+      "optionen": [
+        "ja",
+        "meistens",
+        "oft erst später"
+      ]
+    },
+    {
+      "feld": "30 Rauchen",
+      "nr": "30",
+      "frage": "Rauchst du?",
+      "typ": "select",
+      "pflicht": false,
+      "abschnitt": "Alltag",
+      "optionen": [
+        "nein",
+        "gelegentlich",
+        "ja"
+      ]
+    },
+    {
+      "feld": "31 Schlaf",
+      "nr": "31",
+      "frage": "Wie viele Stunden schläfst du pro Nacht im Schnitt?",
+      "typ": "select",
+      "pflicht": false,
+      "abschnitt": "Alltag",
+      "optionen": [
+        "unter 6 Std",
+        "6–7 Std",
+        "7–8 Std",
+        "über 8 Std"
+      ]
+    },
+    {
+      "feld": "32 Arbeitsumfeld",
+      "nr": "32",
+      "frage": "Arbeitest du in trockener Luft, Hitze, Kälte oder mit Chemikalien?",
+      "typ": "text",
+      "pflicht": false,
+      "abschnitt": "Alltag"
+    },
+    {
+      "feld": "33 Geht gar nicht",
+      "nr": "33",
+      "frage": "Was geht für dich gar nicht?",
+      "typ": "multi_select",
+      "pflicht": false,
+      "abschnitt": "Vorlieben und Grenzen",
+      "optionen": [
+        "klebrige Textur",
+        "fettiger Film",
+        "Parfümduft",
+        "Tiegel statt Pumpe",
+        "lange Einwirkzeiten",
+        "nichts davon"
+      ]
+    },
+    {
+      "feld": "34 Duft im Produkt",
+      "nr": "34",
+      "frage": "Magst du Duft im Produkt?",
+      "typ": "select",
+      "pflicht": false,
+      "abschnitt": "Vorlieben und Grenzen",
+      "optionen": [
+        "gerne",
+        "egal",
+        "lieber ohne"
+      ]
+    },
+    {
+      "feld": "35 Budget",
+      "nr": "35",
+      "frage": "Wie viel Budget hast du für die Grundausstattung? Gemeint sind 3 bis 4 Produkte, die mehrere Monate halten.",
+      "typ": "select",
+      "pflicht": false,
+      "abschnitt": "Vorlieben und Grenzen",
+      "optionen": [
+        "bis 30 €",
+        "30–60 €",
+        "60–100 €",
+        "spielt keine Rolle"
+      ]
+    },
+    {
+      "feld": "36 Einkauf",
+      "nr": "36",
+      "frage": "Wo kaufst du ein?",
+      "typ": "multi_select",
+      "pflicht": false,
+      "abschnitt": "Vorlieben und Grenzen",
+      "optionen": [
+        "dm",
+        "Rossmann",
+        "Budni",
+        "Apotheke",
+        "online"
+      ]
+    },
+    {
+      "feld": "37 Produkte hingestellt",
+      "nr": "37",
+      "frage": "Würdest du Produkte benutzen, die dir ins Bad gestellt werden – auch ohne dich damit zu beschäftigen?",
+      "typ": "select",
+      "pflicht": false,
+      "abschnitt": "Vorlieben und Grenzen",
+      "optionen": [
+        "ja - gerne",
+        "wenn es schnell geht",
+        "ich will verstehen was es tut"
+      ]
+    },
+    {
+      "feld": "38 Woran merken",
+      "nr": "38",
+      "frage": "Woran würdest du in 3 Monaten merken, dass es sich gelohnt hat?",
+      "typ": "text",
+      "pflicht": false,
+      "abschnitt": "Ziel"
+    },
+    {
+      "feld": "39 Anlass",
+      "nr": "39",
+      "frage": "Gibt es einen Anlass? Urlaub, Hochzeit, Fotos, ein Termin?",
+      "typ": "text",
+      "pflicht": false,
+      "abschnitt": "Ziel"
+    }
+  ],
+  "abschlussText": "Vielen Dank für deine Antworten! Am hilfreichsten sind jetzt noch zwei Fotos: eins von den Produkten, die du aktuell benutzt (am einfachsten alles auf ein Handtuch legen), und eins von deinem Gesicht bei Tageslicht ohne Blitz – Stirn, Wange, Kinn. Schick sie mir einfach direkt. Damit kann ich deinen Plan deutlich genauer zuschneiden."
+}

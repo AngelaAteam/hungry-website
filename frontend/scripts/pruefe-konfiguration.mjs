@@ -22,7 +22,7 @@ if (!TOKEN) {
   process.exit(1)
 }
 
-const BOEGEN = ['energie', 'sport']
+const BOEGEN = ['energie', 'sport', 'hautpflege']
 /* In der Konfiguration heisst ein Freitextfeld "text", die Notion-API nennt
    dasselbe "rich_text". Gleicher Typ, anderer Name. */
 const NOTION_TYP = { text: 'rich_text' }
@@ -64,7 +64,8 @@ for (const id of BOEGEN) {
   else if (ev.type !== 'checkbox') melde(`"${cfg.einverstaendnisFeld}" ist ${ev.type}, erwartet checkbox`)
 
   // Felder in Notion, die niemand fuellt
-  const bekannt = new Set([...cfg.fragen.map((f) => f.feld), cfg.einverstaendnisFeld, ...SYSTEMFELDER])
+  // nurInNotion: Felder, die Angela selbst in Notion fuellt (nicht im Online-Bogen)
+  const bekannt = new Set([...cfg.fragen.map((f) => f.feld), cfg.einverstaendnisFeld, ...SYSTEMFELDER, ...(cfg.nurInNotion ?? [])])
   for (const name of Object.keys(props))
     if (!bekannt.has(name)) melde(`Feld "${name}" steht in Notion, aber in keiner Konfiguration`)
 }

@@ -84,7 +84,7 @@ export async function bestaetige(opts: {
         `danke — dein Fragebogen „${opts.bogen}" ist bei mir angekommen.` +
         weiter +
         `\n\nDeine Angaben liegen in meinem privaten Bereich und werden ausschließlich für deinen ` +
-        `Fahrplan verwendet. Keine Weitergabe an Dritte. Wenn du möchtest, dass ich sie lösche, ` +
+        `Plan verwendet. Keine Weitergabe an Dritte. Wenn du möchtest, dass ich sie lösche, ` +
         `schreib mir einfach.\n\n` +
         `Herzlich\nAngela\n\nStay hungry. Never go hungry.`,
     })

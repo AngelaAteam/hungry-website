@@ -1,5 +1,5 @@
 /**
- * Nimmt die Antworten von /fragebogen/energie und /fragebogen/sport entgegen
+ * Nimmt die Antworten von /fragebogen/energie, /sport und /hautpflege entgegen
  * und schreibt sie in die bestehenden Notion-Datenbanken.
  *
  * Ablauf:
@@ -22,6 +22,7 @@ import { uebernehmeInsCrm } from '@/lib/crm'
 import { legeKalorienrechnerAn } from '@/lib/kalorienrechner'
 import energie from '../../../fragebogen/config/energie.json'
 import sport from '../../../fragebogen/config/sport.json'
+import hautpflege from '../../../fragebogen/config/hautpflege.json'
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
@@ -44,6 +45,7 @@ type Bogen = {
 const BOEGEN: Record<string, Bogen> = {
   energie: energie as unknown as Bogen,
   sport: sport as unknown as Bogen,
+  hautpflege: hautpflege as unknown as Bogen,
 }
 
 const mailOk = (v: string) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)
@@ -145,7 +147,9 @@ export async function POST(req: Request, ctx: { params: Promise<{ bogen: string 
   const nachrichten: string[] = []
   if (kundin) {
     try {
-      const u = await uebernehmeInsCrm(token, kundin, antworten, true)
+      // Der Hautbogen fragt nur das Alter ab — unter eigenem Feldnamen
+      const crmAntworten = id === 'hautpflege' ? { '23a Alter': antworten['21 Alter'] } : antworten
+      const u = await uebernehmeInsCrm(token, kundin, crmAntworten, true)
       if (u.offen.length) nachrichten.push(`Nicht ins CRM übernommen: ${u.offen.join(', ')} — bitte selbst setzen.`)
     } catch { nachrichten.push('Übernahme ins CRM fehlgeschlagen — bitte Grunddaten selbst eintragen.') }
 
